@@ -4,7 +4,7 @@ const description = 'Des motion designs créés avec Claude : ceux de MotionGrap
 const API = 'https://studio.motiongraphic.si';
 ---
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="boot">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -137,6 +137,13 @@ const API = 'https://studio.motiongraphic.si';
       .v-top .x { display: none; }
     }
     @media (min-width: 861px) { .v-close-m { display: none; } }
+
+    /* Mode maintenance (par défaut, tant que le réglage n'a pas dit « galerie ») :
+       seulement le nom en machine à écrire, centré, comme l'ancienne page. */
+    .boot header, .boot #galerie, .boot footer, .boot .lead, .boot .cta { display: none; }
+    .boot main { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+    .boot .hero { width: auto; padding: 0; }
+    .boot h1 { font-size: clamp(28px, 5.2vw, 68px); }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -399,7 +406,17 @@ const API = 'https://studio.motiongraphic.si';
       }
     }
 
-    fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(() => { render(); fromHash(); });
+    const loadGallery = () =>
+      fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(() => { render(); fromHash(); });
+    // Réglage de l'admin (Paramètres du site) : maintenance ou galerie. ?apercu=1 force la galerie.
+    const forced = new URLSearchParams(location.search).has('apercu');
+    const reveal = () => { document.documentElement.classList.remove('boot'); loadGallery(); };
+    if (forced) reveal();
+    else {
+      const ctrl = new AbortController();
+      setTimeout(() => ctrl.abort(), 6000);
+      fetch(API + '/api/site-settings', { signal: ctrl.signal }).then((r) => r.json()).then((j) => { if (j && j.home_mode === 'gallery') reveal(); }).catch(() => {});
+    }
 
     document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
       filter = b.dataset.filter;

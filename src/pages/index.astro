@@ -86,6 +86,58 @@ const API = 'https://studio.motiongraphic.si';
     .empty h3 { margin: 120px 0 8px; font-size: 26px; letter-spacing: -.03em; }
     .empty p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
 
+    /* Carte cliquable */
+    .open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; color: inherit; font: inherit; }
+    .open:focus-visible .media { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .card:hover .media video { transform: scale(1.015); }
+    .media video { transition: transform .35s ease; }
+
+    /* Fenêtre de la vidéo */
+    #viewer { width: min(1240px, 100% - 32px); height: min(820px, 100% - 32px); max-width: none; max-height: none; padding: 0; overflow: hidden; }
+    #viewer::backdrop { background: rgba(250,250,250,.72); }
+    .v-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: 100%; }
+    .v-stage { display: grid; place-items: center; padding: 40px; background: #fff; min-height: 0; }
+    .v-stage video { max-width: 100%; max-height: 100%; border-radius: 14px; background: var(--soft); box-shadow: 0 1px 0 var(--line); }
+    .v-side { display: flex; flex-direction: column; border-left: 1px solid var(--line); padding: 26px 28px; min-height: 0; overflow-y: auto; }
+    .v-top { display: flex; align-items: center; gap: 12px; }
+    .v-top .avatar { width: 42px; height: 42px; font-size: 16px; }
+    .v-top .avatar.mg img { width: 24px; height: 24px; }
+    .v-who { min-width: 0; flex: 1; line-height: 1.25; }
+    .v-who b { display: block; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v-who span { color: var(--muted); font-size: 14px; }
+    .v-link { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .v-link:hover { color: var(--ink); }
+    .v-title { margin: 26px 0 14px; font-size: 26px; line-height: 1.2; letter-spacing: -.025em; }
+    .v-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .v-chips span { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: #3a3a3c; }
+    .v-ph { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; color: var(--muted); }
+    .copy { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; padding: 4px 0; }
+    .copy:hover { color: var(--ink); }
+    .prompt { position: relative; margin: 0; padding: 16px 18px; border-radius: 12px; background: var(--soft); font-size: 15px; line-height: 1.6; color: #2c2c2e; white-space: pre-wrap; word-break: break-word; max-height: 250px; overflow: hidden; }
+    .prompt.full { max-height: none; }
+    .prompt:not(.full)::after { content: ""; position: absolute; inset: auto 0 0; height: 70px; background: linear-gradient(transparent, var(--soft)); }
+    .more { margin-top: 10px; border: 0; background: none; padding: 4px 0; color: var(--ink); font-size: 14px; cursor: pointer; text-align: left; }
+    .more:hover { text-decoration: underline; }
+    .v-note { margin: 12px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .v-note a { color: inherit; }
+    .v-meta { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 110px 1fr; gap: 10px 12px; font-size: 15px; }
+    .v-meta dt { color: var(--muted); }
+    .v-meta dd { margin: 0; }
+    .v-nav { margin-top: auto; padding-top: 24px; display: flex; justify-content: flex-end; gap: 10px; }
+    .round { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 18px; color: var(--ink); }
+    .round:hover { border-color: #cfcfd4; }
+    .round:disabled { opacity: .35; cursor: default; }
+    @media (max-width: 860px) {
+      #viewer { width: 100%; height: 100%; border-radius: 0; }
+      .v-wrap { grid-template-columns: 1fr; grid-template-rows: auto 1fr; overflow-y: auto; }
+      .v-stage { padding: 56px 12px 12px; }
+      .v-stage video { max-height: 52vh; }
+      .v-side { border-left: 0; overflow: visible; padding: 18px 20px 28px; }
+      .v-close-m { position: absolute; top: 10px; right: 10px; z-index: 2; }
+      .v-top .x { display: none; }
+    }
+    @media (min-width: 861px) { .v-close-m { display: none; } }
+
     footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
@@ -103,6 +155,7 @@ const API = 'https://studio.motiongraphic.si';
     .checks li::before { content: "✓"; margin-right: 10px; color: var(--muted); }
     label.f { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 8px; }
     .input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid #d4d4d8; border-radius: 10px; font: inherit; font-size: 15px; }
+    textarea.area { height: auto; min-height: 84px; padding: 12px 14px; resize: vertical; line-height: 1.5; }
     .input:focus, .drop:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
     fieldset { border: 0; padding: 0; margin: 16px 0 0; }
     legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
@@ -181,6 +234,34 @@ const API = 'https://studio.motiongraphic.si';
     </div>
   </footer>
 
+  <dialog id="viewer" aria-label="Vidéo">
+    <button class="round v-close-m" type="button" data-vclose aria-label="Fermer">×</button>
+    <div class="v-wrap">
+      <div class="v-stage"><video id="v-video" controls loop playsinline preload="auto"></video></div>
+      <aside class="v-side">
+        <div class="v-top">
+          <span id="v-avatar"></span>
+          <div class="v-who"><b id="v-name"></b><span id="v-handle"></span></div>
+          <a class="v-link" id="v-post" target="_blank" rel="noopener">Voir le post ↗</a>
+          <button class="x" type="button" data-vclose aria-label="Fermer">×</button>
+        </div>
+        <h2 class="v-title" id="v-title"></h2>
+        <div class="v-chips" id="v-chips"></div>
+        <div id="v-prompt-block">
+          <div class="v-ph"><span>Prompt</span><button class="copy" type="button" id="v-copy">⧉ Copier</button></div>
+          <p class="prompt" id="v-prompt"></p>
+          <button class="more" type="button" id="v-more">Afficher tout</button>
+        </div>
+        <p class="v-note" id="v-note"></p>
+        <dl class="v-meta" id="v-meta"></dl>
+        <div class="v-nav">
+          <button class="round" type="button" id="v-prev" aria-label="Vidéo précédente">‹</button>
+          <button class="round" type="button" id="v-next" aria-label="Vidéo suivante">›</button>
+        </div>
+      </aside>
+    </div>
+  </dialog>
+
   <dialog id="submit" aria-labelledby="submit-title">
     <form id="form" method="dialog" novalidate>
       <div class="dlg-body">
@@ -204,6 +285,9 @@ const API = 'https://studio.motiongraphic.si';
           <label class="radio"><input type="radio" name="prompt_location" value="comments" /> En commentaire</label>
           <label class="radio"><input type="radio" name="prompt_location" value="separate" /> Dans un autre post</label>
         </fieldset>
+
+        <label class="f" for="ptext">Prompt <span style="font-weight:400;color:var(--muted)">(optionnel — affiché avec un bouton Copier)</span></label>
+        <textarea class="input area" id="ptext" name="prompt_text" rows="3" maxlength="8000" placeholder="Collez ici le prompt ou le skill utilisé"></textarea>
 
         <label class="f" for="file">Vidéo</label>
         <div class="drop" id="drop">
@@ -256,7 +340,6 @@ const API = 'https://studio.motiongraphic.si';
     /* ---------- Galerie ---------- */
     const grid = document.getElementById('grid');
     const LOGO = '/favicon.svg';
-    const PROMPT_TEXT = { main: 'Prompt', comments: 'Prompt', separate: 'Prompt' };
     let items = [], filter = 'all', paused = reduced;
     const colors = ['#ff6b4a', '#7c5cff', '#00a884', '#007aff', '#ff9f0a', '#e0457b'];
     const colorOf = (s) => colors[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % colors.length];
@@ -275,22 +358,24 @@ const API = 'https://studio.motiongraphic.si';
       }
     }, { rootMargin: '120px' }) : null;
 
-    function card(it) {
-      const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-label': it.title || (it.author_handle ? 'Vidéo de @' + it.author_handle : 'Vidéo MotionGraphic') });
-      video.muted = true;
-      io ? io.observe(video) : (!paused && (video.autoplay = true));
-      const mg = it.source === 'motiongraphic';
-      const name = mg ? (it.title || 'MotionGraphic') : '@' + it.author_handle;
-      const avatar = mg
+    function avatarOf(it, big) {
+      return it.source === 'motiongraphic'
         ? el('span', { class: 'avatar mg' }, [el('img', { src: LOGO, alt: '' })])
         : el('span', { class: 'avatar', style: 'background:' + colorOf(it.author_handle || 'x'), text: (it.author_handle || '?')[0].toUpperCase() });
-      const who = it.post_url
-        ? el('a', { class: 'who', href: it.post_url, target: '_blank', rel: 'noopener' }, [avatar, el('span', { text: name })])
-        : el('span', { class: 'who' }, [avatar, el('span', { text: name })]);
-      const tag = it.post_url
-        ? el('a', { class: 'tag', href: it.post_url, target: '_blank', rel: 'noopener', title: 'Voir le prompt sur X', text: PROMPT_TEXT[it.prompt_location] || 'Prompt' })
-        : el('span', { class: 'tag', text: 'Studio' });
-      return el('article', { class: 'card', 'data-source': it.source }, [el('div', { class: 'media' }, [video]), el('div', { class: 'meta' }, [who, tag])]);
+    }
+    const nameOf = (it) => (it.source === 'motiongraphic' ? 'MotionGraphic' : '@' + it.author_handle);
+
+    function card(it) {
+      const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' });
+      video.muted = true;
+      io ? io.observe(video) : (!paused && (video.autoplay = true));
+      const label = it.title || (it.source === 'motiongraphic' ? 'Vidéo MotionGraphic' : 'Vidéo de @' + it.author_handle);
+      const tag = el('span', { class: 'tag', text: it.prompt_text || it.post_url ? 'Prompt' : 'Studio' });
+      const open = el('button', { class: 'open', type: 'button', 'data-view': it.id, 'aria-label': 'Voir : ' + label }, [
+        el('div', { class: 'media' }, [video]),
+        el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: it.source === 'motiongraphic' ? (it.title || 'MotionGraphic') : '@' + it.author_handle })]), tag]),
+      ]);
+      return el('article', { class: 'card', 'data-source': it.source }, [open]);
     }
 
     function emptyCard() {
@@ -314,7 +399,7 @@ const API = 'https://studio.motiongraphic.si';
       }
     }
 
-    fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(render);
+    fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(() => { render(); fromHash(); });
 
     document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
       filter = b.dataset.filter;
@@ -328,6 +413,87 @@ const API = 'https://studio.motiongraphic.si';
       paused = !paused; syncPause();
       grid.querySelectorAll('video').forEach((v) => (paused ? v.pause() : v.getBoundingClientRect().top < innerHeight && v.play().catch(() => {})));
     });
+
+    /* ---------- Fenêtre de la vidéo ---------- */
+    const viewer = document.getElementById('viewer');
+    const vVideo = document.getElementById('v-video');
+    const $ = (id) => document.getElementById(id);
+    const WHERE = { main: 'Le prompt est dans le ', comments: 'Le prompt est en commentaire du ', separate: 'Le prompt est dans un autre post, lié depuis le ' };
+    let current = -1;
+    const visible = () => items.filter((i) => filter === 'all' || i.source === filter);
+
+    function show(id, push = true) {
+      const list = visible();
+      const idx = list.findIndex((i) => i.id === id);
+      const it = list[idx] || items.find((i) => i.id === id);
+      if (!it) return;
+      current = list.indexOf(it);
+      grid.querySelectorAll('video').forEach((v) => v.pause());
+      vVideo.src = it.video_url;
+      vVideo.muted = false;
+      $('v-avatar').replaceChildren(avatarOf(it));
+      $('v-name').textContent = it.source === 'motiongraphic' ? 'MotionGraphic' : it.author_handle;
+      $('v-handle').textContent = it.source === 'motiongraphic' ? 'Fait dans le Studio' : '@' + it.author_handle;
+      const post = $('v-post');
+      post.hidden = !it.post_url;
+      if (it.post_url) post.href = it.post_url;
+      $('v-title').textContent = it.title || (it.source === 'motiongraphic' ? 'Motion design MotionGraphic' : 'Motion design de @' + it.author_handle);
+      $('v-chips').replaceChildren(el('span', { text: it.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté' }), el('span', { text: 'Fait avec Claude' }));
+      const block = $('v-prompt-block');
+      const p = $('v-prompt');
+      block.hidden = !it.prompt_text;
+      p.textContent = it.prompt_text || '';
+      p.classList.remove('full');
+      requestAnimationFrame(() => { $('v-more').hidden = !it.prompt_text || p.scrollHeight <= p.clientHeight + 4; });
+      $('v-copy').textContent = '⧉ Copier';
+      const note = $('v-note');
+      note.replaceChildren();
+      if (it.post_url) {
+        const a = el('a', { href: it.post_url, target: '_blank', rel: 'noopener', text: 'post de @' + it.author_handle });
+        if (it.prompt_text) note.append('Ce prompt est tiré du ', a, '.');
+        else note.append(WHERE[it.prompt_location] || 'Le prompt est partagé dans le ', a, '.');
+      }
+      note.hidden = !note.childNodes.length;
+      const meta = [['Modèle', 'Claude'], ['Source', it.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté']];
+      if (it.published_at) meta.push(['Publié', new Date(it.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })]);
+      $('v-meta').replaceChildren(...meta.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]));
+      $('v-prev').disabled = current <= 0;
+      $('v-next').disabled = current < 0 || current >= list.length - 1;
+      if (!viewer.open) viewer.showModal();
+      vVideo.play().catch(() => { vVideo.muted = true; vVideo.play().catch(() => {}); });
+      if (push) history.replaceState(null, '', '#v=' + it.id);
+      if (window.umami) window.umami.track('video-ouverte', { id: it.id });
+    }
+    function closeViewer() { if (viewer.open) viewer.close(); }
+    viewer.addEventListener('close', () => {
+      vVideo.pause(); vVideo.removeAttribute('src'); vVideo.load();
+      if (location.hash.startsWith('#v=')) history.replaceState(null, '', location.pathname + location.search);
+      if (!paused) grid.querySelectorAll('video').forEach((v) => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+    });
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
+    document.addEventListener('click', (e) => {
+      const open = e.target.closest('[data-view]');
+      if (open) show(open.dataset.view);
+      if (e.target.closest('[data-vclose]')) closeViewer();
+    });
+    const step = (d) => { const list = visible(); const n = list[current + d]; if (n) show(n.id); };
+    $('v-prev').addEventListener('click', () => step(-1));
+    $('v-next').addEventListener('click', () => step(1));
+    document.addEventListener('keydown', (e) => {
+      if (!viewer.open || (e.target.closest && e.target.closest('video, input, textarea'))) return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    });
+    $('v-more').addEventListener('click', () => { $('v-prompt').classList.add('full'); $('v-more').hidden = true; });
+    $('v-copy').addEventListener('click', async () => {
+      const text = $('v-prompt').textContent;
+      try { await navigator.clipboard.writeText(text); } catch {
+        const t = el('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+      }
+      $('v-copy').textContent = '✓ Copié';
+      if (window.umami) window.umami.track('prompt-copie');
+    });
+    const fromHash = () => { const m = /^#v=([0-9a-f-]{36})$/.exec(location.hash); if (m) show(m[1], false); };
 
     /* ---------- Soumission ---------- */
     const dlg = document.getElementById('submit');
@@ -401,7 +567,7 @@ const API = 'https://studio.motiongraphic.si';
       try {
         const r = await fetch(API + '/api/showcase/submit', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ post_url: postUrl, prompt_location: where, rights: true, type: file.type, size: file.size }),
+          body: JSON.stringify({ post_url: postUrl, prompt_location: where, prompt_text: String(data.get('prompt_text') || '').trim() || undefined, rights: true, type: file.type, size: file.size }),
         });
         const j = await r.json().catch(() => ({}));
         if (!j.ok) throw new Error(j.error || 'Envoi refusé.');

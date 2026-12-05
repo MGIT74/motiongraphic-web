@@ -1,5 +1,7 @@
 ---
-const title = 'motiongraphic.si';
+const title = 'motiongraphic.si — motion design créé avec Claude';
+const description = 'Des motion designs créés avec Claude : ceux de MotionGraphic et ceux de la communauté, chacun avec son prompt. Soumettez le vôtre.';
+const API = 'https://studio.motiongraphic.si';
 ---
 <!doctype html>
 <html lang="fr">
@@ -7,58 +9,414 @@ const title = 'motiongraphic.si';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#ffffff" />
-  <meta name="description" content="MotionGraphic Studio — création de motion design et animations." />
+  <meta name="description" content={description} />
   <meta name="google-site-verification" content="LBziX14j7lOQmrZEKpHo3xPZkY8ev9bZ2KCzR3pVdLo" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content="https://motiongraphic.si/" />
   <link rel="canonical" href="https://motiongraphic.si/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href={API} />
   <title>{title}</title>
-  <style>
-    :root { color-scheme: light; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+  <style is:global>
+    :root {
+      color-scheme: light;
+      --ink: #0a0a0a; --muted: #6b6b70; --line: #e7e7ea; --soft: #f6f6f7; --accent: #007aff;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #fff; }
-    body { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
-    main { display: flex; align-items: center; justify-content: center; max-width: 100%; }
-    h1 { display: flex; align-items: center; margin: 0; font-size: clamp(28px, 5.2vw, 68px); font-weight: 800; line-height: 1.15; letter-spacing: -.055em; color: #080808; white-space: nowrap; }
+    html, body { margin: 0; background: #fff; color: var(--ink); }
+    a { color: inherit; }
+    button { font: inherit; }
+    .wrap { width: min(1240px, 100% - 40px); margin: 0 auto; }
+
+    /* En-tête */
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.86); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    header.scrolled { border-color: var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; text-decoration: none; font-size: 17px; }
+    .brand img { width: 28px; height: 28px; }
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a.link { padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: 14px; color: var(--muted); }
+    nav a.link:hover { color: var(--ink); background: var(--soft); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform .15s, background .15s, border-color .15s; }
+    .btn:hover { border-color: #cfcfd4; }
+    .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn.dark:hover { background: #262629; }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .5; cursor: default; }
+
+    /* Accroche */
+    .hero { padding: 72px 0 40px; display: grid; gap: 22px; }
+    h1 { display: flex; align-items: center; margin: 0; font-size: clamp(36px, 6.4vw, 84px); font-weight: 800; line-height: 1.02; letter-spacing: -.055em; white-space: nowrap; min-height: 1.1em; }
     #word { display: inline-block; }
-    .cursor { display: inline-block; width: 3px; height: .92em; margin-left: 5px; background: #007aff; animation: blink .85s steps(1, end) infinite; }
+    .cursor { display: inline-block; width: 4px; height: .86em; margin-left: 6px; background: var(--accent); animation: blink .85s steps(1, end) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+    .lead { margin: 0; max-width: 620px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: var(--muted); }
+    .lead strong { color: var(--ink); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Filtres */
+    .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; color: var(--muted); cursor: pointer; }
+    .chip span { margin-left: 6px; color: #a1a1a6; font-size: 13px; }
+    .chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+    .pause { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; }
+    .pause:hover { color: var(--ink); }
+
+    /* Grille (maçonnerie) */
+    .grid { columns: 4 280px; column-gap: 22px; padding-bottom: 80px; }
+    .card { break-inside: avoid; margin: 0 0 26px; display: block; }
+    .media { position: relative; overflow: hidden; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
+    .media video { display: block; width: 100%; height: auto; min-height: 120px; object-fit: cover; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 15px; }
+    .who { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: #3a3a3c; }
+    .who:hover { color: var(--ink); }
+    .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+    .avatar.mg { background: var(--ink); }
+    .avatar.mg img { width: 18px; height: 18px; }
+    .who span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tag { flex: none; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); text-decoration: none; }
+    a.tag:hover { color: var(--ink); border-color: #cfcfd4; }
+    .skeleton .media { height: 220px; animation: pulse 1.4s ease-in-out infinite; }
+    .skeleton:nth-child(2n) .media { height: 300px; }
+    @keyframes pulse { 50% { opacity: .55; } }
+    .empty { break-inside: avoid; border: 1px dashed #cfd6e4; border-radius: 14px; padding: 28px; background: #fafbff; }
+    .empty h3 { margin: 120px 0 8px; font-size: 26px; letter-spacing: -.03em; }
+    .empty p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    /* Fenêtre de soumission */
+    dialog { width: min(560px, 100% - 24px); padding: 0; border: 0; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.25); color: var(--ink); }
+    dialog::backdrop { background: rgba(255,255,255,.55); backdrop-filter: blur(10px); }
+    dialog[open] { animation: pop .18s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+    .dlg-body { padding: 22px 24px 8px; }
+    .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .dlg-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .x { border: 0; background: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); padding: 2px 4px; }
+    .sub { margin: 6px 0 16px; color: var(--muted); line-height: 1.45; }
+    .checks { list-style: none; margin: 0 0 18px; padding: 14px 16px; background: var(--soft); border-radius: 12px; display: grid; gap: 8px; color: #3a3a3c; font-size: 14px; }
+    .checks li::before { content: "✓"; margin-right: 10px; color: var(--muted); }
+    label.f { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 8px; }
+    .input { width: 100%; height: 44px; padding: 0 14px; border: 1px solid #d4d4d8; border-radius: 10px; font: inherit; font-size: 15px; }
+    .input:focus, .drop:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+    fieldset { border: 0; padding: 0; margin: 16px 0 0; }
+    legend { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+    .radio { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 15px; cursor: pointer; }
+    .radio input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+    .drop { position: relative; display: grid; place-items: center; gap: 4px; padding: 18px; border: 1.5px dashed #d4d4d8; border-radius: 12px; text-align: center; font-size: 14px; color: var(--muted); cursor: pointer; transition: border-color .15s, background .15s; }
+    .drop.over, .drop:hover { border-color: var(--ink); background: var(--soft); }
+    .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .drop strong { color: var(--ink); }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 4px; font-size: 14px; color: #3a3a3c; line-height: 1.4; cursor: pointer; }
+    .consent input { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--ink); }
+    .err { min-height: 20px; margin: 10px 0 0; color: #d70015; font-size: 14px; }
+    .progress { height: 4px; border-radius: 4px; background: var(--soft); overflow: hidden; margin-top: 10px; display: none; }
+    .progress i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .15s; }
+    .dlg-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px; margin-top: 12px; background: #fafafa; border-top: 1px solid var(--line); border-radius: 0 0 18px 18px; }
+    .done { padding: 36px 24px; text-align: center; }
+    .done h2 { margin: 12px 0 8px; }
+    .done p { color: var(--muted); margin: 0 0 20px; line-height: 1.5; }
+    .done .big { font-size: 38px; }
+
+    @media (max-width: 640px) {
+      nav a.link { display: none; }
+      nav .btn { height: 36px; padding: 0 14px; font-size: 13px; }
+      .brand { font-size: 15px; }
+      .hero { padding-top: 44px; }
+      .grid { columns: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .skeleton .media { animation: none; } }
   </style>
   <script is:inline defer src="https://tracking.handsgraphic.com/script.js" data-website-id="13ec0000-22a6-4b04-8601-0ddd9a3c4c8a"></script>
 </head>
 <body>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> motiongraphic.si</a>
+      <nav>
+        <a class="link" href="#galerie">Galerie</a>
+        <a class="link" href="https://studio.motiongraphic.si/studio">Studio</a>
+        <button class="btn dark" type="button" data-open-submit>Soumettre une vidéo</button>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1 aria-label="motiongraphic.si"><span id="word">motiongraphic.si</span><span class="cursor" aria-hidden="true"></span></h1>
+    <section class="wrap hero">
+      <h1 aria-label="motiongraphic.si"><span id="word">motiongraphic.si</span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lead">Des <strong>motion designs créés avec Claude</strong> — les nôtres et ceux de la communauté, chacun avec le prompt qui l'a fait naître. Inspirez-vous, puis partagez le vôtre.</p>
+      <div class="cta">
+        <button class="btn dark" type="button" data-open-submit>Soumettre une vidéo</button>
+        <a class="btn" href="https://studio.motiongraphic.si/studio">Ouvrir le Studio</a>
+      </div>
+    </section>
+
+    <section class="wrap" id="galerie" aria-label="Galerie">
+      <div class="filters">
+        <div class="chips" role="group" aria-label="Filtrer">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout<span data-count="all"></span></button>
+          <button class="chip" type="button" data-filter="motiongraphic" aria-pressed="false">MotionGraphic<span data-count="motiongraphic"></span></button>
+          <button class="chip" type="button" data-filter="community" aria-pressed="false">Communauté<span data-count="community"></span></button>
+        </div>
+        <button class="pause" type="button" id="pause" aria-pressed="false">❚❚ Mettre en pause</button>
+      </div>
+      <div class="grid" id="grid" aria-live="polite">
+        <div class="card skeleton"><div class="media"></div></div>
+        <div class="card skeleton"><div class="media"></div></div>
+        <div class="card skeleton"><div class="media"></div></div>
+        <div class="card skeleton"><div class="media"></div></div>
+      </div>
+    </section>
   </main>
-  <script>
+
+  <footer>
+    <div class="wrap">
+      <span>© motiongraphic.si — motion design avec Claude</span>
+      <span>Les vidéos de la communauté appartiennent à leurs auteurs.</span>
+    </div>
+  </footer>
+
+  <dialog id="submit" aria-labelledby="submit-title">
+    <form id="form" method="dialog" novalidate>
+      <div class="dlg-body">
+        <div class="dlg-head">
+          <h2 id="submit-title">Soumettre une vidéo</h2>
+          <button class="x" type="button" data-close aria-label="Fermer">×</button>
+        </div>
+        <p class="sub">Vous avez fait un motion design avec Claude ? Envoyez le lien de votre post sur X et la vidéo.</p>
+        <ul class="checks">
+          <li>Le post contient une vidéo faite avec Claude.</li>
+          <li>Le prompt ou le skill utilisé est partagé publiquement.</li>
+          <li>Chaque envoi est relu à la main avant d'être publié.</li>
+        </ul>
+
+        <label class="f" for="post">Lien du post</label>
+        <input class="input" id="post" name="post_url" type="url" inputmode="url" placeholder="https://x.com/compte/status/…" autocomplete="off" required />
+
+        <fieldset>
+          <legend>Où se trouve le prompt ou le skill ?</legend>
+          <label class="radio"><input type="radio" name="prompt_location" value="main" required /> Dans le post</label>
+          <label class="radio"><input type="radio" name="prompt_location" value="comments" /> En commentaire</label>
+          <label class="radio"><input type="radio" name="prompt_location" value="separate" /> Dans un autre post</label>
+        </fieldset>
+
+        <label class="f" for="file">Vidéo</label>
+        <div class="drop" id="drop">
+          <input id="file" name="file" type="file" accept="video/mp4,video/webm" required />
+          <span id="drop-text"><strong>Choisir un fichier</strong> ou le déposer ici</span>
+          <span>MP4 ou WebM · 60 s maximum · 25 Mo maximum</span>
+        </div>
+
+        <label class="consent"><input type="checkbox" id="rights" required /> <span>Cette vidéo est la mienne et j'accepte qu'elle soit affichée sur motiongraphic.si avec un lien vers mon post.</span></label>
+        <div class="progress" id="progress"><i></i></div>
+        <p class="err" id="err" role="alert"></p>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn" type="button" data-close>Annuler</button>
+        <button class="btn dark" type="submit" id="send">Envoyer</button>
+      </div>
+    </form>
+    <div class="done" id="done" hidden>
+      <div class="big">✓</div>
+      <h2>Merci, c'est reçu !</h2>
+      <p>Votre vidéo sera relue à la main, puis publiée dans la galerie.</p>
+      <button class="btn dark" type="button" data-close>Fermer</button>
+    </div>
+  </dialog>
+
+  <script is:inline define:vars={{ API }}>
+    /* ---------- Titre machine à écrire ---------- */
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const word = document.getElementById('word');
     const text = 'motiongraphic.si';
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (word && !reduced) {
-      let length = text.length;
-      let deleting = true;
-      function type() {
+      let length = text.length, deleting = true;
+      const type = () => {
         if (deleting) {
           length = Math.max(0, length - 1);
           word.textContent = text.slice(0, length);
-          if (length === 0) {
-            deleting = false;
-            window.setTimeout(type, 450);
-            return;
-          }
-          window.setTimeout(type, 65);
-        } else {
-          length = Math.min(text.length, length + 1);
-          word.textContent = text.slice(0, length);
-          if (length === text.length) {
-            deleting = true;
-            window.setTimeout(type, 3200);
-            return;
-          }
-          window.setTimeout(type, 105);
+          if (length === 0) { deleting = false; return setTimeout(type, 450); }
+          return setTimeout(type, 65);
         }
-      }
-      window.setTimeout(type, 3500);
+        length = Math.min(text.length, length + 1);
+        word.textContent = text.slice(0, length);
+        if (length === text.length) { deleting = true; return setTimeout(type, 3200); }
+        setTimeout(type, 105);
+      };
+      setTimeout(type, 3500);
     }
+    const header = document.getElementById('top');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+    /* ---------- Galerie ---------- */
+    const grid = document.getElementById('grid');
+    const LOGO = '/favicon.svg';
+    const PROMPT_TEXT = { main: 'Prompt', comments: 'Prompt', separate: 'Prompt' };
+    let items = [], filter = 'all', paused = reduced;
+    const colors = ['#ff6b4a', '#7c5cff', '#00a884', '#007aff', '#ff9f0a', '#e0457b'];
+    const colorOf = (s) => colors[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % colors.length];
+    const el = (tag, attrs = {}, kids = []) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === 'text') n.textContent = v; else if (v !== undefined && v !== null && v !== false) n.setAttribute(k, v === true ? '' : v);
+      }
+      for (const k of kids) n.append(k);
+      return n;
+    };
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        const v = e.target;
+        if (e.isIntersecting && !paused) v.play().catch(() => {}); else v.pause();
+      }
+    }, { rootMargin: '120px' }) : null;
+
+    function card(it) {
+      const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-label': it.title || (it.author_handle ? 'Vidéo de @' + it.author_handle : 'Vidéo MotionGraphic') });
+      video.muted = true;
+      io ? io.observe(video) : (!paused && (video.autoplay = true));
+      const mg = it.source === 'motiongraphic';
+      const name = mg ? (it.title || 'MotionGraphic') : '@' + it.author_handle;
+      const avatar = mg
+        ? el('span', { class: 'avatar mg' }, [el('img', { src: LOGO, alt: '' })])
+        : el('span', { class: 'avatar', style: 'background:' + colorOf(it.author_handle || 'x'), text: (it.author_handle || '?')[0].toUpperCase() });
+      const who = it.post_url
+        ? el('a', { class: 'who', href: it.post_url, target: '_blank', rel: 'noopener' }, [avatar, el('span', { text: name })])
+        : el('span', { class: 'who' }, [avatar, el('span', { text: name })]);
+      const tag = it.post_url
+        ? el('a', { class: 'tag', href: it.post_url, target: '_blank', rel: 'noopener', title: 'Voir le prompt sur X', text: PROMPT_TEXT[it.prompt_location] || 'Prompt' })
+        : el('span', { class: 'tag', text: 'Studio' });
+      return el('article', { class: 'card', 'data-source': it.source }, [el('div', { class: 'media' }, [video]), el('div', { class: 'meta' }, [who, tag])]);
+    }
+
+    function emptyCard() {
+      return el('div', { class: 'empty' }, [
+        el('h3', { text: 'Votre vidéo ici' }),
+        el('p', { text: 'Montrez un motion design fait avec Claude, avec son prompt : il apparaîtra dans la galerie après relecture.' }),
+        el('button', { class: 'btn dark', type: 'button', 'data-open-submit': true, text: 'Soumettre une vidéo' }),
+      ]);
+    }
+
+    function render() {
+      const shown = items.filter((i) => filter === 'all' || i.source === filter);
+      grid.replaceChildren(...shown.map(card));
+      // Encart d'appel à soumission : 4e position (ou seul s'il n'y a rien).
+      const slot = emptyCard();
+      grid.insertBefore(slot, grid.children[3] || null);
+      for (const k of ['all', 'motiongraphic', 'community']) {
+        const n = k === 'all' ? items.length : items.filter((i) => i.source === k).length;
+        const c = document.querySelector('[data-count="' + k + '"]');
+        if (c) c.textContent = n ? String(n) : '';
+      }
+    }
+
+    fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(render);
+
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    }));
+    const pauseBtn = document.getElementById('pause');
+    const syncPause = () => { pauseBtn.textContent = paused ? '▶ Lire les aperçus' : '❚❚ Mettre en pause'; pauseBtn.setAttribute('aria-pressed', String(paused)); };
+    syncPause();
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused; syncPause();
+      grid.querySelectorAll('video').forEach((v) => (paused ? v.pause() : v.getBoundingClientRect().top < innerHeight && v.play().catch(() => {})));
+    });
+
+    /* ---------- Soumission ---------- */
+    const dlg = document.getElementById('submit');
+    const form = document.getElementById('form');
+    const done = document.getElementById('done');
+    const err = document.getElementById('err');
+    const send = document.getElementById('send');
+    const fileInput = document.getElementById('file');
+    const drop = document.getElementById('drop');
+    const dropText = document.getElementById('drop-text');
+    const bar = document.getElementById('progress');
+    let busy = false;
+
+    const reset = () => { form.reset(); form.hidden = false; done.hidden = true; err.textContent = ''; dropText.innerHTML = '<strong>Choisir un fichier</strong> ou le déposer ici'; bar.style.display = 'none'; bar.firstElementChild.style.width = '0'; };
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-submit]')) { reset(); dlg.showModal(); document.getElementById('post').focus(); }
+      if (e.target.closest('[data-close]') && !busy) dlg.close();
+    });
+    dlg.addEventListener('cancel', (e) => { if (busy) e.preventDefault(); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg && !busy) dlg.close(); });
+
+    ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, () => drop.classList.add('over')));
+    ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, () => drop.classList.remove('over')));
+    fileInput.addEventListener('change', () => {
+      const f = fileInput.files[0];
+      if (f) dropText.innerHTML = '<strong></strong>', dropText.firstChild.textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' Mo';
+    });
+
+    const parsePost = (v) => {
+      try {
+        const u = new URL(v.trim());
+        const host = u.hostname.replace(/^(www\.|mobile\.)/, '');
+        return (host === 'x.com' || host === 'twitter.com') && /^\/[A-Za-z0-9_]{1,15}\/status(es)?\/\d{5,25}/.test(u.pathname);
+      } catch { return false; }
+    };
+    const duration = (f) => new Promise((res) => {
+      const v = document.createElement('video');
+      v.preload = 'metadata';
+      v.onloadedmetadata = () => { URL.revokeObjectURL(v.src); res(v.duration); };
+      v.onerror = () => res(NaN);
+      v.src = URL.createObjectURL(f);
+    });
+    const put = (url, file, type) => new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('PUT', url);
+      xhr.setRequestHeader('content-type', type);
+      xhr.upload.onprogress = (e) => { if (e.lengthComputable) bar.firstElementChild.style.width = Math.round((e.loaded / e.total) * 100) + '%'; };
+      xhr.onload = () => (xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error('Envoi refusé (' + xhr.status + ').')));
+      xhr.onerror = () => reject(new Error("Envoi impossible. Vérifiez votre connexion et réessayez."));
+      xhr.send(file);
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      err.textContent = '';
+      const data = new FormData(form);
+      const postUrl = String(data.get('post_url') || '');
+      const where = data.get('prompt_location');
+      const file = fileInput.files[0];
+      if (!parsePost(postUrl)) return (err.textContent = 'Collez le lien d’un post X (https://x.com/compte/status/…).');
+      if (!where) return (err.textContent = 'Indiquez où se trouve le prompt.');
+      if (!file) return (err.textContent = 'Ajoutez la vidéo.');
+      if (!['video/mp4', 'video/webm'].includes(file.type)) return (err.textContent = 'Vidéo MP4 ou WebM uniquement.');
+      if (file.size > 25 * 1024 * 1024) return (err.textContent = 'Vidéo trop lourde : 25 Mo maximum.');
+      const d = await duration(file);
+      if (Number.isFinite(d) && d > 61) return (err.textContent = 'Vidéo trop longue : 60 secondes maximum.');
+      if (!document.getElementById('rights').checked) return (err.textContent = 'Confirmez que la vidéo est la vôtre.');
+
+      busy = true; send.disabled = true; send.textContent = 'Envoi…'; bar.style.display = 'block';
+      try {
+        const r = await fetch(API + '/api/showcase/submit', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ post_url: postUrl, prompt_location: where, rights: true, type: file.type, size: file.size }),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!j.ok) throw new Error(j.error || 'Envoi refusé.');
+        await put(j.upload_url, file, j.content_type || file.type);
+        const c = await fetch(API + '/api/showcase/complete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: j.id }) });
+        const cj = await c.json().catch(() => ({}));
+        if (!cj.ok) throw new Error(cj.error || 'La vidéo n’a pas pu être vérifiée.');
+        form.hidden = true; done.hidden = false;
+        if (window.umami) window.umami.track('video-soumise');
+      } catch (x) {
+        err.textContent = x.message || 'Erreur inattendue.';
+      } finally {
+        busy = false; send.disabled = false; send.textContent = 'Envoyer';
+      }
+    });
   </script>
 </body>
 </html>

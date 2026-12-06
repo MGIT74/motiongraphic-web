@@ -244,7 +244,7 @@ const API = 'https://studio.motiongraphic.si';
   <dialog id="viewer" aria-label="Vidéo">
     <button class="round v-close-m" type="button" data-vclose aria-label="Fermer">×</button>
     <div class="v-wrap">
-      <div class="v-stage"><video id="v-video" controls loop playsinline preload="auto"></video></div>
+      <div class="v-stage"><video id="v-video" controls controlslist="nodownload nofullscreen noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback loop playsinline preload="auto"></video></div>
       <aside class="v-side">
         <div class="v-top">
           <span id="v-avatar"></span>
@@ -373,7 +373,7 @@ const API = 'https://studio.motiongraphic.si';
     const nameOf = (it) => (it.source === 'motiongraphic' ? 'MotionGraphic' : '@' + it.author_handle);
 
     function card(it) {
-      const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-hidden': 'true' });
+      const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', disablepictureinpicture: true, 'aria-hidden': 'true' });
       video.muted = true;
       io ? io.observe(video) : (!paused && (video.autoplay = true));
       const label = it.title || (it.source === 'motiongraphic' ? 'Vidéo MotionGraphic' : 'Vidéo de @' + it.author_handle);
@@ -481,6 +481,9 @@ const API = 'https://studio.motiongraphic.si';
       if (push) history.replaceState(null, '', '#v=' + it.id);
       if (window.umami) window.umami.track('video-ouverte', { id: it.id });
     }
+    // Lecteur simple : pas de menu clic droit (Enregistrer la vidéo…), pas de plein écran au double-clic.
+    vVideo.addEventListener('contextmenu', (e) => e.preventDefault());
+    vVideo.addEventListener('dblclick', (e) => e.preventDefault());
     function closeViewer() { if (viewer.open) viewer.close(); }
     viewer.addEventListener('close', () => {
       vVideo.pause(); vVideo.removeAttribute('src'); vVideo.load();

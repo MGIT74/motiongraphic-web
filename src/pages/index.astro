@@ -46,49 +46,75 @@ const API = 'https://studio.motiongraphic.si';
     .btn:active { transform: scale(.98); }
     .btn:disabled { opacity: .5; cursor: default; }
 
-    /* Accroche */
-    .hero { padding: 72px 0 40px; display: grid; gap: 22px; }
-    h1 { display: flex; align-items: center; margin: 0; font-size: clamp(36px, 6.4vw, 84px); font-weight: 800; line-height: 1.02; letter-spacing: -.055em; white-space: nowrap; min-height: 1.1em; }
+    /* Maintenance : nom en machine à écrire (visible seulement en mode maintenance) */
+    .maint { display: none; }
+    h1.type { display: flex; align-items: center; margin: 0; font-size: clamp(28px, 5.2vw, 68px); font-weight: 800; line-height: 1.02; letter-spacing: -.055em; white-space: nowrap; min-height: 1.1em; }
     #word { display: inline-block; }
     .cursor { display: inline-block; width: 4px; height: .86em; margin-left: 6px; background: var(--accent); animation: blink .85s steps(1, end) infinite; }
     @keyframes blink { 50% { opacity: 0; } }
-    .lead { margin: 0; max-width: 620px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.5; color: var(--muted); }
-    .lead strong { color: var(--ink); font-weight: 600; }
-    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Filtres */
-    .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 22px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip { height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; color: var(--muted); cursor: pointer; }
+    /* Accroche : texte à gauche, vidéo à la une à droite */
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; padding: 64px 0 72px; }
+    .kicker { display: inline-flex; align-items: center; gap: 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; letter-spacing: .08em; color: var(--muted); }
+    .kicker i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); animation: blink 1.6s steps(1, end) infinite; }
+    .hero h1 { margin: 18px 0 20px; font-size: clamp(40px, 5.4vw, 72px); font-weight: 800; line-height: 1.02; letter-spacing: -.05em; }
+    .lead { margin: 0 0 28px; max-width: 520px; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.55; color: var(--muted); }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cta .btn { height: 48px; padding: 0 22px; border-radius: 12px; font-size: 15px; }
+    .feature { display: grid; gap: 12px; }
+    .feature .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--ink); border: 0; padding: 0; cursor: pointer; }
+    .feature video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .feature .tc { position: absolute; top: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+    .feature .tc.l { left: 16px; opacity: .8; } .feature .tc.r { right: 16px; }
+    .scrub { position: relative; height: 44px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; padding: 0 14px; gap: 6px; }
+    .scrub span { height: 20px; border-radius: 5px; background: #dcdce0; }
+    .scrub span:first-child { background: var(--ink); }
+    .scrub b { position: absolute; top: 6px; bottom: 6px; left: 14px; width: 2px; border-radius: 2px; background: var(--ink); }
+
+    /* Barre de recherche et filtres (galerie) */
+    .tools { display: grid; gap: 16px; padding: 8px 0 26px; }
+    .search { display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 10px 0 22px; border-radius: 999px; background: var(--soft); }
+    .search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; font: inherit; font-size: 16px; color: var(--ink); outline: none; }
+    .search input::placeholder { color: #8e8e93; }
+    .search .go { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; display: grid; place-items: center; cursor: pointer; }
+    .search:focus-within { box-shadow: 0 0 0 2px var(--ink) inset; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .chips > b { font-size: 14px; margin-right: 4px; }
+    .chip { height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; color: #3a3a3c; cursor: pointer; }
+    .chip:hover { border-color: #cfcfd4; }
     .chip span { margin-left: 6px; color: #a1a1a6; font-size: 13px; }
-    .chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+    .chip[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .chip[aria-pressed="true"] span { color: #c7c7cc; }
+    .side { display: flex; align-items: center; gap: 10px; }
+    .select { height: 40px; padding: 0 36px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%230a0a0a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; -webkit-appearance: none; appearance: none; font: inherit; font-size: 14px; cursor: pointer; }
     .pause { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--muted); font-size: 14px; cursor: pointer; }
     .pause:hover { color: var(--ink); }
 
-    /* Grille (maçonnerie) */
-    .grid { columns: 4 280px; column-gap: 22px; padding-bottom: 80px; }
-    .card { break-inside: avoid; margin: 0 0 26px; display: block; }
-    .media { position: relative; overflow: hidden; border-radius: 14px; background: var(--soft); border: 1px solid var(--line); }
-    .media video { display: block; width: 100%; height: auto; min-height: 120px; object-fit: cover; }
-    .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 15px; }
-    .who { display: inline-flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: #3a3a3c; }
-    .who:hover { color: var(--ink); }
-    .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
+    /* Grille régulière */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 28px; padding-bottom: 90px; }
+    .card { display: block; min-width: 0; }
+    .media { position: relative; overflow: hidden; border-radius: 10px; background: var(--soft); aspect-ratio: 4 / 3; }
+    .media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .shade { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 16px; background: linear-gradient(transparent 45%, rgba(0,0,0,.6)); color: #fff; font-weight: 600; font-size: 15px; opacity: 0; transition: opacity .2s; text-align: left; }
+    .card:hover .shade, .open:focus-visible .shade { opacity: 1; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 14px; }
+    .who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; color: #1c1c1e; font-weight: 600; }
+    .avatar { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
     .avatar.mg { background: var(--ink); }
-    .avatar.mg img { width: 18px; height: 18px; }
+    .avatar.mg img { width: 15px; height: 15px; }
     .who span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tag { flex: none; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); text-decoration: none; }
-    a.tag:hover { color: var(--ink); border-color: #cfcfd4; }
-    .skeleton .media { height: 220px; animation: pulse 1.4s ease-in-out infinite; }
-    .skeleton:nth-child(2n) .media { height: 300px; }
+    .tag { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
+    .skeleton .media { animation: pulse 1.4s ease-in-out infinite; }
     @keyframes pulse { 50% { opacity: .55; } }
-    .empty { break-inside: avoid; border: 1px dashed #cfd6e4; border-radius: 14px; padding: 28px; background: #fafbff; }
-    .empty h3 { margin: 120px 0 8px; font-size: 26px; letter-spacing: -.03em; }
-    .empty p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; }
+    .empty { display: grid; align-content: center; justify-items: start; gap: 10px; aspect-ratio: 4 / 3; border: 1.5px dashed #d4d4d8; border-radius: 10px; padding: 24px; }
+    .empty h3 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .empty p { margin: 0 0 6px; color: var(--muted); line-height: 1.45; font-size: 14px; }
+    .none { grid-column: 1 / -1; padding: 40px 0; color: var(--muted); }
 
     /* Carte cliquable */
     .open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; color: inherit; font: inherit; }
-    .open:focus-visible .media { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .open:focus-visible .media { outline: 2px solid var(--ink); outline-offset: 2px; }
     .card:hover .media video { transform: scale(1.015); }
     .media video { transition: transform .35s ease; }
 
@@ -156,10 +182,9 @@ const API = 'https://studio.motiongraphic.si';
 
     /* Mode maintenance (par défaut, tant que le réglage n'a pas dit « galerie ») :
        seulement le nom en machine à écrire, centré, comme l'ancienne page. */
-    .boot header, .boot #galerie, .boot footer, .boot .lead, .boot .cta { display: none; }
+    .boot header, .boot #galerie, .boot footer, .boot .hero { display: none; }
     .boot main { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
-    .boot .hero { width: auto; padding: 0; }
-    .boot h1 { font-size: clamp(28px, 5.2vw, 68px); }
+    .boot .maint { display: block; }
 
     footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -203,8 +228,10 @@ const API = 'https://studio.motiongraphic.si';
       nav a.link { display: none; }
       nav .btn { height: 36px; padding: 0 14px; font-size: 13px; }
       .brand { font-size: 15px; }
-      .hero { padding-top: 44px; }
-      .grid { columns: 1; }
+      .search { height: 52px; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 48px; }
     }
     @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } .skeleton .media { animation: none; } }
   </style>
@@ -223,23 +250,48 @@ const API = 'https://studio.motiongraphic.si';
   </header>
 
   <main>
+    <div class="maint"><h1 class="type" aria-label="motiongraphic.si"><span id="word">motiongraphic.si</span><span class="cursor" aria-hidden="true"></span></h1></div>
+
     <section class="wrap hero">
-      <h1 aria-label="motiongraphic.si"><span id="word">motiongraphic.si</span><span class="cursor" aria-hidden="true"></span></h1>
-      <p class="lead">Des <strong>motion designs créés avec Claude</strong> — les nôtres et ceux de la communauté, chacun avec le prompt qui l'a fait naître. Inspirez-vous, puis partagez le vôtre.</p>
-      <div class="cta">
-        <button class="btn dark" type="button" data-open-submit>Soumettre une vidéo</button>
-        <a class="btn" href="https://studio.motiongraphic.si/studio">Ouvrir le Studio</a>
+      <div>
+        <span class="kicker"><i aria-hidden="true"></i> MOTION DESIGN FAIT AVEC CLAUDE</span>
+        <h1>Écrit par Claude.<br />Monté par vous.</h1>
+        <p class="lead">Chaque vidéo de la galerie sort d'un prompt. Regardez-la, copiez le prompt, puis retouchez-la image par image dans le Studio.</p>
+        <div class="cta">
+          <a class="btn dark" href="#galerie">Voir la galerie</a>
+          <a class="btn" href="https://studio.motiongraphic.si/studio">Ouvrir le Studio</a>
+        </div>
+      </div>
+      <div class="feature" id="feature" hidden>
+        <button class="screen" type="button" id="f-open" aria-label="Voir la vidéo à la une">
+          <video id="f-video" muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
+          <span class="tc l" id="f-who"></span>
+          <span class="tc r" id="f-tc">00:00:00</span>
+        </button>
+        <div class="scrub" aria-hidden="true"><span style="flex: 2"></span><span style="flex: 3"></span><span style="flex: 2"></span><span style="flex: 1"></span><b id="f-head"></b></div>
       </div>
     </section>
 
     <section class="wrap" id="galerie" aria-label="Galerie">
-      <div class="filters">
-        <div class="chips" role="group" aria-label="Filtrer">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout<span data-count="all"></span></button>
-          <button class="chip" type="button" data-filter="motiongraphic" aria-pressed="false">MotionGraphic<span data-count="motiongraphic"></span></button>
-          <button class="chip" type="button" data-filter="community" aria-pressed="false">Communauté<span data-count="community"></span></button>
+      <div class="tools">
+        <form class="search" role="search" id="search-form">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#8e8e93" stroke-width="2"/><path d="M20 20l-4-4" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="q" type="search" placeholder="Rechercher une vidéo, un auteur, un prompt…" aria-label="Rechercher" autocomplete="off" />
+          <button class="go" type="submit" aria-label="Rechercher"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </form>
+        <div class="row">
+          <div class="chips" role="group" aria-label="Filtrer">
+            <b>Filtrer :</b>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout<span data-count="all"></span></button>
+            <button class="chip" type="button" data-filter="motiongraphic" aria-pressed="false">MotionGraphic<span data-count="motiongraphic"></span></button>
+            <button class="chip" type="button" data-filter="community" aria-pressed="false">Communauté<span data-count="community"></span></button>
+            <button class="chip" type="button" data-filter="prompt" aria-pressed="false">Avec prompt<span data-count="prompt"></span></button>
+          </div>
+          <div class="side">
+            <button class="pause" type="button" id="pause" aria-pressed="false">❚❚ Mettre en pause</button>
+            <select class="select" id="sort" aria-label="Trier"><option value="recent">Plus récentes</option><option value="old">Plus anciennes</option></select>
+          </div>
         </div>
-        <button class="pause" type="button" id="pause" aria-pressed="false">❚❚ Mettre en pause</button>
       </div>
       <div class="grid" id="grid" aria-live="polite">
         <div class="card skeleton"><div class="media"></div></div>
@@ -374,8 +426,8 @@ const API = 'https://studio.motiongraphic.si';
     /* ---------- Galerie ---------- */
     const grid = document.getElementById('grid');
     const LOGO = '/favicon.svg';
-    let items = [], filter = 'all', paused = reduced;
-    const colors = ['#ff6b4a', '#7c5cff', '#00a884', '#007aff', '#ff9f0a', '#e0457b'];
+    let items = [], filter = 'all', query = '', sort = 'recent', paused = reduced;
+    const colors = ['#ff6b4a', '#7c5cff', '#00a884', '#3a3a3c', '#ff9f0a', '#e0457b'];
     const colorOf = (s) => colors[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % colors.length];
     const el = (tag, attrs = {}, kids = []) => {
       const n = document.createElement(tag);
@@ -404,10 +456,10 @@ const API = 'https://studio.motiongraphic.si';
       video.muted = true;
       io ? io.observe(video) : (!paused && (video.autoplay = true));
       const label = it.title || (it.source === 'motiongraphic' ? 'Vidéo MotionGraphic' : 'Vidéo de @' + it.author_handle);
-      const tag = el('span', { class: 'tag', text: it.prompt_text || it.post_url ? 'Prompt' : 'Studio' });
+      const tag = it.prompt_text || it.post_url ? el('span', { class: 'tag', text: 'Prompt' }) : el('span', { class: 'tag', text: 'Studio' });
       const open = el('button', { class: 'open', type: 'button', 'data-view': it.id, 'aria-label': 'Voir : ' + label }, [
-        el('div', { class: 'media' }, [video]),
-        el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: it.source === 'motiongraphic' ? (it.title || 'MotionGraphic') : '@' + it.author_handle })]), tag]),
+        el('div', { class: 'media' }, [video, el('span', { class: 'shade', text: label })]),
+        el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: it.source === 'motiongraphic' ? 'MotionGraphic' : it.author_handle })]), tag]),
       ]);
       return el('article', { class: 'card', 'data-source': it.source }, [open]);
     }
@@ -415,23 +467,56 @@ const API = 'https://studio.motiongraphic.si';
     function emptyCard() {
       return el('div', { class: 'empty' }, [
         el('h3', { text: 'Votre vidéo ici' }),
-        el('p', { text: 'Montrez un motion design fait avec Claude, avec son prompt : il apparaîtra dans la galerie après relecture.' }),
+        el('p', { text: 'Un motion design fait avec Claude ? Envoyez-le avec son prompt : il apparaîtra ici après relecture.' }),
         el('button', { class: 'btn dark', type: 'button', 'data-open-submit': true, text: 'Soumettre une vidéo' }),
       ]);
     }
 
+    const matches = (i) => {
+      if (filter === 'prompt' ? !(i.prompt_text || i.post_url) : filter !== 'all' && i.source !== filter) return false;
+      if (!query) return true;
+      const hay = [i.title, i.author_handle, i.prompt_text, i.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté'].join(' ').toLowerCase();
+      return query.split(/\s+/).every((w) => hay.includes(w));
+    };
+    const sorted = (list) => sort === 'old' ? [...list].reverse() : list;
+
     function render() {
-      const shown = items.filter((i) => filter === 'all' || i.source === filter);
+      const shown = sorted(items.filter(matches));
       grid.replaceChildren(...shown.map(card));
-      // Encart d'appel à soumission : 4e position (ou seul s'il n'y a rien).
-      const slot = emptyCard();
-      grid.insertBefore(slot, grid.children[3] || null);
-      for (const k of ['all', 'motiongraphic', 'community']) {
-        const n = k === 'all' ? items.length : items.filter((i) => i.source === k).length;
+      if (!shown.length && (query || filter !== 'all')) grid.append(el('p', { class: 'none', text: 'Aucune vidéo ne correspond à cette recherche.' }));
+      else grid.append(emptyCard());
+      for (const k of ['all', 'motiongraphic', 'community', 'prompt']) {
+        const n = k === 'all' ? items.length : k === 'prompt' ? items.filter((i) => i.prompt_text || i.post_url).length : items.filter((i) => i.source === k).length;
         const c = document.querySelector('[data-count="' + k + '"]');
         if (c) c.textContent = n ? String(n) : '';
       }
+      renderFeature();
     }
+
+    /* Vidéo à la une (la première de la liste : épinglée ou la plus récente) */
+    const fVideo = document.getElementById('f-video');
+    let featured = null;
+    function renderFeature() {
+      const it = items[0];
+      document.getElementById('feature').hidden = !it;
+      if (!it || featured === it.id) return;
+      featured = it.id;
+      fVideo.src = it.video_url;
+      fVideo.muted = true;
+      document.getElementById('f-who').textContent = (it.source === 'motiongraphic' ? 'MotionGraphic' : '@' + it.author_handle) + (it.title ? ' · ' + it.title : '');
+      if (!paused) fVideo.play().catch(() => {});
+    }
+    const pad = (n) => String(Math.floor(n)).padStart(2, '0');
+    fVideo.addEventListener('timeupdate', () => {
+      const t = fVideo.currentTime || 0;
+      document.getElementById('f-tc').textContent = pad(t / 60) + ':' + pad(t % 60) + ':' + pad((t % 1) * 30);
+      if (fVideo.duration) document.getElementById('f-head').style.left = 'calc(14px + (100% - 30px) * ' + (t / fVideo.duration).toFixed(4) + ')';
+    });
+    document.getElementById('f-open').addEventListener('click', () => featured && show(featured));
+
+    document.getElementById('search-form').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('galerie').scrollIntoView({ behavior: 'smooth' }); });
+    document.getElementById('q').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); render(); });
+    document.getElementById('sort').addEventListener('change', (e) => { sort = e.target.value; render(); });
 
     const loadGallery = () =>
       fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(() => { render(); fromHash(); });
@@ -456,6 +541,7 @@ const API = 'https://studio.motiongraphic.si';
     pauseBtn.addEventListener('click', () => {
       paused = !paused; syncPause();
       grid.querySelectorAll('video').forEach((v) => (paused ? v.pause() : v.getBoundingClientRect().top < innerHeight && v.play().catch(() => {})));
+      if (fVideo.src) paused ? fVideo.pause() : fVideo.play().catch(() => {});
     });
 
     /* ---------- Fenêtre de la vidéo ---------- */
@@ -473,6 +559,7 @@ const API = 'https://studio.motiongraphic.si';
       if (!it) return;
       current = list.indexOf(it);
       grid.querySelectorAll('video').forEach((v) => v.pause());
+      fVideo.pause();
       vVideo.src = it.video_url;
       vVideo.muted = false;
       $('v-avatar').replaceChildren(avatarOf(it));
@@ -541,7 +628,10 @@ const API = 'https://studio.motiongraphic.si';
     viewer.addEventListener('close', () => {
       vVideo.pause(); vVideo.removeAttribute('src'); vVideo.load();
       if (location.hash.startsWith('#v=')) history.replaceState(null, '', location.pathname + location.search);
-      if (!paused) grid.querySelectorAll('video').forEach((v) => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+      if (!paused) {
+        grid.querySelectorAll('video').forEach((v) => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); });
+        if (fVideo.src) fVideo.play().catch(() => {});
+      }
     });
     viewer.addEventListener('click', (e) => { if (e.target === viewer) closeViewer(); });
     document.addEventListener('click', (e) => {

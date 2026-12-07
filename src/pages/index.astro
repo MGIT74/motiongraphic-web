@@ -64,8 +64,9 @@ const API = 'https://studio.motiongraphic.si';
     .feature { display: grid; gap: 12px; }
     .feature .screen { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--ink); border: 0; padding: 0; cursor: pointer; }
     .feature video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .feature .tc { position: absolute; top: 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
-    .feature .tc.l { left: 16px; opacity: .8; } .feature .tc.r { right: 16px; }
+    .feature .tc { position: absolute; top: 14px; padding: 5px 9px; border-radius: 7px; background: rgba(10,10,10,.72); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: #fff; }
+    .feature .tc.l { left: 14px; } .feature .tc.r { right: 14px; }
+    .feature .tc:empty { display: none; }
     .scrub { position: relative; height: 44px; border-radius: 12px; background: var(--soft); display: flex; align-items: center; padding: 0 14px; gap: 6px; }
     .scrub span { height: 20px; border-radius: 5px; background: #dcdce0; }
     .scrub span:first-child { background: var(--ink); }

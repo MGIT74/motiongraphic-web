@@ -115,6 +115,46 @@ const API = 'https://studio.motiongraphic.si';
     .empty p { margin: 0 0 6px; color: var(--muted); line-height: 1.45; font-size: 14px; }
     .none { grid-column: 1 / -1; padding: 40px 0; color: var(--muted); }
 
+    /* Galerie : provenance vérifiée, priorité Studio et comparaisons */
+    [hidden] { display: none !important; }
+    .made-badge { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 5px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; line-height: 1.3; white-space: nowrap; background: #e9e9ed; color: #48484a; }
+    .made-badge.studio { background: #007AFF; color: #fff; }
+    .media > .made-badge { position: absolute; top: 10px; left: 10px; z-index: 1; }
+    .card[data-made="studio"] { grid-column: span 2; }
+    .card[data-made="studio"] .media { aspect-ratio: 16 / 9; }
+    .card .meta { flex-wrap: wrap; }
+    .card .who { flex: 1; }
+    .card-title { display: block; margin-top: 9px; text-align: left; font-size: 16px; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .comparison { margin: 0 0 40px; }
+    .comparison > h2 { font-size: clamp(26px, 3.8vw, 42px); letter-spacing: -.045em; font-weight: 500; margin: 0 0 8px; }
+    .comparison > p { margin: 0 0 24px; color: var(--muted); line-height: 1.5; }
+    .pair { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin: 0 0 18px; padding: clamp(16px, 3vw, 28px); }
+    .pair-prompt { margin: 0 0 20px; padding: 14px 16px; border-radius: 10px; background: var(--soft); }
+    .pair-prompt summary { cursor: pointer; font-size: 14px; font-weight: 650; }
+    .pair-prompt p { font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; margin: 12px 0 0; }
+    .pair-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
+    .pair-column { min-width: 0; }
+    .pair-column h3 { margin: 12px 0 8px; font-size: 15px; overflow-wrap: anywhere; }
+    .pair-column video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0a0a0a; border-radius: 10px; margin-top: 10px; }
+    .pair-column ul { padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
+    .pair-column.studio ul { color: var(--ink); }
+    .pair-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .pair-controls input { flex: 1; min-width: 65px; accent-color: var(--accent); }
+    .pair-controls .btn { flex: none; }
+    .pair-status { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+    .platform-icon svg { width: 14px; height: 14px; }
+    .v-chips .made-badge { border: 0; }
+    .platform-icon { width: 18px; height: 18px; flex: none; display: inline-grid; place-items: center; background: var(--soft); color: var(--ink); border-radius: 4px; font-size: 12px; font-weight: 800; }
+    .studio-submit-note { padding: 12px 14px; border-radius: 10px; background: #eef6ff; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
+    .studio-submit-note a { color: #005fc7; }
+    @media (max-width: 600px) {
+      .card[data-made="studio"] { grid-column: span 1; }
+      .pair-column ul { font-size: 12px; padding-left: 13px; }
+      .pair-column h3 { font-size: 13px; }
+      .pair-controls .btn { font-size: 12px; padding: 0 10px; }
+      .pair { padding: 12px; }
+    }
+
     /* Carte cliquable */
     .open { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; color: inherit; font: inherit; }
     .open:focus-visible .media { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -276,6 +316,11 @@ const API = 'https://studio.motiongraphic.si';
     </section>
 
     <section class="wrap" id="galerie" aria-label="Galerie">
+      <section id="comparisons" class="comparison" aria-labelledby="compare-title" hidden>
+        <h2 id="compare-title">Même prompt, deux résultats.</h2>
+        <p>Comparez les créations côte à côte, puis découvrez ce que le Studio ajoute au processus de création.</p>
+        <div id="pairs"></div>
+      </section>
       <div class="tools">
         <form class="search" role="search" id="search-form">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#8e8e93" stroke-width="2"/><path d="M20 20l-4-4" stroke="#8e8e93" stroke-width="2" stroke-linecap="round"/></svg>
@@ -286,9 +331,8 @@ const API = 'https://studio.motiongraphic.si';
           <div class="chips" role="group" aria-label="Filtrer">
             <b>Filtrer :</b>
             <button class="chip" type="button" data-filter="all" aria-pressed="true">Tout<span data-count="all"></span></button>
-            <button class="chip" type="button" data-filter="motiongraphic" aria-pressed="false">MotionGraphic<span data-count="motiongraphic"></span></button>
-            <button class="chip" type="button" data-filter="community" aria-pressed="false">Communauté<span data-count="community"></span></button>
-            <button class="chip" type="button" data-filter="prompt" aria-pressed="false">Avec prompt<span data-count="prompt"></span></button>
+            <button class="chip" type="button" data-filter="studio" aria-pressed="false">Studio + Claude<span data-count="studio"></span></button>
+            <button class="chip" type="button" data-filter="claude" aria-pressed="false">Claude seul<span data-count="claude"></span></button>
           </div>
           <div class="side">
             <button class="pause" type="button" id="pause" aria-pressed="false">❚❚ Mettre en pause</button>
@@ -308,7 +352,7 @@ const API = 'https://studio.motiongraphic.si';
   <footer>
     <div class="wrap">
       <span>© motiongraphic.si — motion design avec Claude</span>
-      <span>Les vidéos de la communauté appartiennent à leurs auteurs.</span>
+      <span>Les vidéos de la communauté appartiennent à leurs auteurs. · <strong>#MadeWithMotionGraphic</strong></span>
     </div>
   </footer>
 
@@ -358,7 +402,8 @@ const API = 'https://studio.motiongraphic.si';
           <h2 id="submit-title">Soumettre une vidéo</h2>
           <button class="x" type="button" data-close aria-label="Fermer">×</button>
         </div>
-        <p class="sub">Vous avez fait un motion design avec Claude ? Envoyez le lien de votre post sur X et la vidéo.</p>
+        <p class="sub">Vous avez fait un motion design avec Claude seul ? Envoyez votre vidéo et le lien de votre post public. Partagez votre création avec #MadeWithMotionGraphic.</p>
+        <p class="studio-submit-note">Fait avec le Studio ? <a href="https://studio.motiongraphic.si">Publiez directement depuis le Studio après l’export</a>, avec le badge Studio + Claude.</p>
         <ul class="checks">
           <li>Le post contient une vidéo faite avec Claude.</li>
           <li>Le prompt ou le skill utilisé est partagé publiquement.</li>
@@ -366,7 +411,10 @@ const API = 'https://studio.motiongraphic.si';
         </ul>
 
         <label class="f" for="post">Lien du post</label>
-        <input class="input" id="post" name="post_url" type="url" inputmode="url" placeholder="https://x.com/compte/status/…" autocomplete="off" required />
+        <input class="input" id="post" name="post_url" type="url" inputmode="url" placeholder="https://…" autocomplete="off" maxlength="500" required />
+        <p class="v-note">X, Instagram, LinkedIn, TikTok, YouTube, Behance, Dribbble, Threads ou Bluesky.</p>
+        <label class="f" for="handle">Pseudo <span style="font-weight:400;color:var(--muted)">(facultatif, si absent du lien)</span></label>
+        <input class="input" id="handle" name="handle" type="text" maxlength="61" placeholder="@votre_pseudo" autocomplete="off" />
 
         <fieldset>
           <legend>Où se trouve le prompt ou le skill ?</legend>
@@ -443,28 +491,57 @@ const API = 'https://studio.motiongraphic.si';
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
       for (const e of entries) {
         const v = e.target;
-        if (e.isIntersecting && !paused) v.play().catch(() => {}); else v.pause();
+        if (e.isIntersecting && !paused && !document.getElementById('viewer').open) v.play().catch(() => {}); else v.pause();
       }
     }, { rootMargin: '120px' }) : null;
 
     function avatarOf(it, big) {
       return it.source === 'motiongraphic'
         ? el('span', { class: 'avatar mg' }, [el('img', { src: LOGO, alt: '' })])
-        : el('span', { class: 'avatar', style: 'background:' + colorOf(it.author_handle || 'x'), text: (it.author_handle || '?')[0].toUpperCase() });
+        : el('span', { class: 'avatar', style: 'background:' + colorOf(it.author_handle || 'x'), text: (it.author_name || it.author_handle || '?')[0].toUpperCase() });
     }
-    const nameOf = (it) => (it.source === 'motiongraphic' ? 'MotionGraphic' : '@' + it.author_handle);
+    // Ne jamais déduire le badge Studio de la provenance communautaire ou du nom d'auteur.
+    const made = (it) => it.made_with === 'studio' ? 'studio' : it.made_with === 'claude' ? 'claude' : null;
+    const madeLabel = (it) => made(it) === 'studio' ? 'Studio + Claude' : made(it) === 'claude' ? 'Claude seul' : 'Origine non précisée';
+    const nameOf = (it) => it.author_name || (it.author_handle ? '@' + it.author_handle : it.source === 'motiongraphic' ? 'MotionGraphic' : 'Auteur non précisé');
+    const badgeOf = (it) => el('span', { class: 'made-badge ' + (made(it) || ''), text: madeLabel(it) });
+    const PLATFORMS = {
+      x: ['X', '𝕏'], instagram: ['Instagram', '◎'], linkedin: ['LinkedIn', 'in'],
+      tiktok: ['TikTok', '♪'], youtube: ['YouTube', '▶'], behance: ['Behance', 'Bē'],
+      dribbble: ['Dribbble', '◉'], threads: ['Threads', '@'], bluesky: ['Bluesky', '🦋'],
+    };
+    function safePost(it) {
+      try {
+        const u = new URL(it.post_url);
+        return ['https:', 'http:'].includes(u.protocol) ? u.href : null;
+      } catch { return null; }
+    }
+    function postLabel(it) {
+      const platform = PLATFORMS[it.post_platform];
+      if (!platform) return ['Voir le post ↗'];
+      const icon = el('span', { class: 'platform-icon', 'aria-hidden': 'true', text: platform[1] });
+      // Pictogrammes SVG statiques (aucun HTML provenant de l'API).
+      const paths = {
+        instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>',
+        youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',
+        dribbble: '<circle cx="12" cy="12" r="9"/><path d="M7 4c5 5 8 11 9 16M3 11c7 0 12-2 15-6M5 18c4-5 9-7 16-6"/>',
+      };
+      if (paths[it.post_platform]) icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + paths[it.post_platform] + '</svg>';
+      return [icon, 'Voir sur ' + platform[0] + ' ↗'];
+    }
 
     function card(it) {
       const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', disablepictureinpicture: true, 'aria-hidden': 'true' });
       video.muted = true;
       io ? io.observe(video) : (!paused && (video.autoplay = true));
-      const label = it.title || (it.source === 'motiongraphic' ? 'Vidéo MotionGraphic' : 'Vidéo de @' + it.author_handle);
-      const tag = it.prompt_text || it.post_url ? el('span', { class: 'tag p', text: 'Prompt' }) : el('span', { class: 'tag', text: 'Studio' });
+      const label = it.title || 'Vidéo de ' + nameOf(it);
+      const tag = it.prompt_text || safePost(it) ? el('span', { class: 'tag p', text: 'Prompt' }) : el('span', { class: 'tag', text: '' });
       const open = el('button', { class: 'open', type: 'button', 'data-view': it.id, 'aria-label': 'Voir : ' + label }, [
-        el('div', { class: 'media' }, [video, el('span', { class: 'shade', text: label })]),
-        el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: it.source === 'motiongraphic' ? 'MotionGraphic' : it.author_handle })]), tag]),
+        el('div', { class: 'media' }, [video, badgeOf(it), el('span', { class: 'shade', text: label })]),
+        el('span', { class: 'card-title', text: label }),
+        el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: nameOf(it) })]), tag]),
       ]);
-      return el('article', { class: 'card', 'data-source': it.source }, [open]);
+      return el('article', { class: 'card', 'data-source': it.source, 'data-made': made(it) }, [open]);
     }
 
     function emptyCard() {
@@ -476,37 +553,143 @@ const API = 'https://studio.motiongraphic.si';
     }
 
     const matches = (i) => {
-      if (filter === 'prompt' ? !(i.prompt_text || i.post_url) : filter !== 'all' && i.source !== filter) return false;
+      if (filter !== 'all' && made(i) !== filter) return false;
       if (!query) return true;
-      const hay = [i.title, i.author_handle, i.prompt_text, i.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté'].join(' ').toLowerCase();
+      const hay = [i.title, nameOf(i), i.author_handle, i.prompt_text, madeLabel(i)].join(' ').toLowerCase();
       return query.split(/\s+/).every((w) => hay.includes(w));
     };
-    const sorted = (list) => sort === 'old' ? [...list].reverse() : list;
+    const sorted = (list) => (sort === 'old' ? [...list].reverse() : [...list]).sort((a,b) => Number(made(b) === 'studio') - Number(made(a) === 'studio'));
 
     function render() {
       const shown = sorted(items.filter(matches));
+      grid.querySelectorAll('video').forEach((v) => { io?.unobserve(v); v.pause(); });
       grid.replaceChildren(...shown.map(card));
       if (!shown.length && (query || filter !== 'all')) grid.append(el('p', { class: 'none', text: 'Aucune vidéo ne correspond à cette recherche.' }));
-      else grid.append(emptyCard());
-      for (const k of ['all', 'motiongraphic', 'community', 'prompt']) {
-        const n = k === 'all' ? items.length : k === 'prompt' ? items.filter((i) => i.prompt_text || i.post_url).length : items.filter((i) => i.source === k).length;
+      else if (filter === 'all' && !query) grid.append(emptyCard());
+      for (const k of ['all', 'studio', 'claude']) {
+        const n = k === 'all' ? items.length : items.filter((i) => made(i) === k).length;
         const c = document.querySelector('[data-count="' + k + '"]');
         if (c) c.textContent = n ? String(n) : '';
       }
       renderFeature();
     }
 
+    /* Les liens compare_with peuvent être posés sur un seul membre de la paire. */
+    const pairStops = new Set();
+    function stopComparisons() { pairStops.forEach((stop) => stop()); }
+    function comparisonPairs(list) {
+      const byId = new Map(list.map((it) => [it.id, it]));
+      const seen = new Set();
+      const pairs = [];
+      for (const it of list) {
+        const other = byId.get(it.compare_with);
+        if (!other || other.id === it.id || !made(it) || !made(other) || made(it) === made(other)) continue;
+        const key = [it.id, other.id].sort().join(':');
+        if (seen.has(key)) continue;
+        seen.add(key);
+        pairs.push(made(it) === 'studio' ? [other, it] : [it, other]);
+      }
+      return pairs;
+    }
+    function pairCard(claude, studio) {
+      const card = el('article', { class: 'pair' });
+      const prompt = studio.prompt_text || claude.prompt_text;
+      if (prompt) card.append(el('details', { class: 'pair-prompt', open: true }, [
+        el('summary', { text: 'Prompt de la comparaison' }), el('p', { text: prompt }),
+      ]));
+      else card.append(el('p', { class: 'pair-status', text: 'Le prompt de cette comparaison n’a pas été renseigné.' }));
+      const videos = [];
+      function column(it, bullets) {
+        const video = el('video', { src: it.video_url, muted: true, playsinline: true, preload: 'metadata', disablepictureinpicture: true, 'aria-label': madeLabel(it) + ' : ' + (it.title || nameOf(it)) });
+        video.muted = true;
+        videos.push(video);
+        return el('div', { class: 'pair-column ' + made(it) }, [
+          badgeOf(it), video, el('h3', { text: it.title || nameOf(it) }),
+          el('ul', {}, bullets.map((text) => el('li', { text }))),
+        ]);
+      }
+      card.append(el('div', { class: 'pair-columns' }, [
+        column(claude, ['Animation en code', 'Capture vidéo à l’écran pour enregistrer le résultat', 'Retouches en reformulant le prompt']),
+        column(studio, ['Calques modifiables après génération', 'Timeline et sons', 'Kit de marque', 'Export MP4 Full HD à 30 ou 60 i/s']),
+      ]));
+      const play = el('button', { type: 'button', class: 'btn dark', text: '▶ Lire les deux vidéos' });
+      const restart = el('button', { type: 'button', class: 'btn', text: 'Recommencer' });
+      const seek = el('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Position des deux vidéos' });
+      seek.disabled = true;
+      const status = el('p', { class: 'pair-status', role: 'status', text: 'Lecture synchronisée, sans son.' });
+      card.append(el('div', { class: 'pair-controls' }, [play, restart, seek,
+        el('a', { class: 'btn', href: 'https://studio.motiongraphic.si', text: 'Essayer le Studio ↗' }),
+      ]), status);
+      const [left, right] = videos;
+      let playing = false, generation = 0;
+      const length = () => videos.every((v) => Number.isFinite(v.duration) && v.duration > 0) ? Math.min(...videos.map((v) => v.duration)) : 0;
+      function stop() {
+        generation++;
+        playing = false;
+        videos.forEach((v) => v.pause());
+        play.textContent = '▶ Lire les deux vidéos';
+      }
+      pairStops.add(stop);
+      function setTime(t) {
+        if (!length()) return;
+        videos.forEach((v) => { v.currentTime = Math.min(t, length()); });
+        seek.value = String(Math.round(Math.min(t / length(), 1) * 1000));
+      }
+      async function start() {
+        stopComparisons();
+        const token = ++generation;
+        playing = true;
+        play.textContent = '❚❚ Mettre en pause';
+        status.textContent = 'Lecture synchronisée, sans son.';
+        if (length() && left.currentTime >= length() - .05) setTime(0);
+        else if (length() && Math.abs(left.currentTime - right.currentTime) > .1) setTime(left.currentTime);
+        try {
+          await Promise.all(videos.map((v) => v.play()));
+          if (token !== generation) return;
+        } catch {
+          if (token !== generation) return;
+          stop();
+          status.textContent = 'Lecture impossible pour l’une des vidéos. Réessayez.';
+        }
+      }
+      play.addEventListener('click', () => playing ? stop() : start());
+      restart.addEventListener('click', () => { const wasPlaying = playing; stop(); setTime(0); if (wasPlaying) start(); });
+      seek.addEventListener('input', () => setTime(Number(seek.value) / 1000 * length()));
+      videos.forEach((v) => {
+        v.addEventListener('loadedmetadata', () => { seek.disabled = !length(); });
+        v.addEventListener('error', () => { stop(); status.textContent = 'Une vidéo est indisponible.'; });
+        v.addEventListener('ended', () => { if (!playing) return; stop(); setTime(length()); });
+
+      });
+      left.addEventListener('timeupdate', () => {
+        const end = length();
+        if (!end) return;
+        if (playing && left.currentTime >= end - .02) { stop(); setTime(end); return; }
+        if (playing && left.readyState >= 3 && right.readyState >= 3 && !left.seeking && !right.seeking && Math.abs(left.currentTime - right.currentTime) > .25) right.currentTime = Math.min(left.currentTime, end);
+        seek.value = String(Math.round(Math.min(left.currentTime / end, 1) * 1000));
+      });
+      return card;
+    }
+    function renderComparisons() {
+      stopComparisons();
+      pairStops.clear();
+      const pairs = comparisonPairs(items);
+      document.getElementById('comparisons').hidden = !pairs.length;
+      document.getElementById('pairs').replaceChildren(...pairs.map(([claude, studio]) => pairCard(claude, studio)));
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopComparisons(); });
+
     /* Vidéo à la une (la première de la liste : épinglée ou la plus récente) */
     const fVideo = document.getElementById('f-video');
     let featured = null;
     function renderFeature() {
-      const it = items[0];
+      const it = items.find((i) => made(i) === 'studio') || items[0];
       document.getElementById('feature').hidden = !it;
       if (!it || featured === it.id) return;
       featured = it.id;
       fVideo.src = it.video_url;
       fVideo.muted = true;
-      document.getElementById('f-who').textContent = (it.source === 'motiongraphic' ? 'MotionGraphic' : '@' + it.author_handle) + (it.title ? ' · ' + it.title : '');
+      document.getElementById('f-who').textContent = madeLabel(it) + ' · ' + nameOf(it) + (it.title ? ' · ' + it.title : '');
       if (!paused) fVideo.play().catch(() => {});
     }
     const pad = (n) => String(Math.floor(n)).padStart(2, '0');
@@ -521,8 +704,19 @@ const API = 'https://studio.motiongraphic.si';
     document.getElementById('q').addEventListener('input', (e) => { query = e.target.value.trim().toLowerCase(); render(); });
     document.getElementById('sort').addEventListener('change', (e) => { sort = e.target.value; render(); });
 
-    const loadGallery = () =>
-      fetch(API + '/api/showcase').then((r) => r.json()).then((j) => { items = Array.isArray(j.items) ? j.items : []; }).catch(() => { items = []; }).finally(() => { render(); fromHash(); });
+    const loadGallery = async () => {
+      try {
+        const r = await fetch(API + '/api/showcase');
+        const j = await r.json();
+        if (!r.ok || j.ok === false || !Array.isArray(j.items)) throw new Error('Galerie indisponible');
+        items = j.items;
+      } catch {
+        items = [];
+        grid.replaceChildren(el('p', { class: 'none', text: 'La galerie est temporairement indisponible. Réessayez dans quelques instants.' }));
+        return;
+      }
+      render(); renderComparisons(); fromHash();
+    };
     // Réglage de l'admin (Paramètres du site) : maintenance ou galerie. ?apercu=1 force la galerie.
     const forced = new URLSearchParams(location.search).has('apercu');
     const reveal = () => { document.documentElement.classList.remove('boot'); loadGallery(); };
@@ -543,6 +737,7 @@ const API = 'https://studio.motiongraphic.si';
     syncPause();
     pauseBtn.addEventListener('click', () => {
       paused = !paused; syncPause();
+      if (paused) stopComparisons();
       grid.querySelectorAll('video').forEach((v) => (paused ? v.pause() : v.getBoundingClientRect().top < innerHeight && v.play().catch(() => {})));
       if (fVideo.src) paused ? fVideo.pause() : fVideo.play().catch(() => {});
     });
@@ -553,7 +748,7 @@ const API = 'https://studio.motiongraphic.si';
     const $ = (id) => document.getElementById(id);
     const WHERE = { main: 'Le prompt est dans le ', comments: 'Le prompt est en commentaire du ', separate: 'Le prompt est dans un autre post, lié depuis le ' };
     let current = -1;
-    const visible = () => items.filter((i) => filter === 'all' || i.source === filter);
+    const visible = () => sorted(items.filter(matches));
 
     function show(id, push = true) {
       const list = visible();
@@ -561,18 +756,20 @@ const API = 'https://studio.motiongraphic.si';
       const it = list[idx] || items.find((i) => i.id === id);
       if (!it) return;
       current = list.indexOf(it);
+      stopComparisons();
       grid.querySelectorAll('video').forEach((v) => v.pause());
       fVideo.pause();
       vVideo.src = it.video_url;
       vVideo.muted = false;
       $('v-avatar').replaceChildren(avatarOf(it));
-      $('v-name').textContent = it.source === 'motiongraphic' ? 'MotionGraphic' : it.author_handle;
-      $('v-handle').textContent = it.source === 'motiongraphic' ? 'Fait dans le Studio' : '@' + it.author_handle;
+      $('v-name').textContent = nameOf(it);
+      $('v-handle').textContent = it.author_name && it.author_handle ? '@' + it.author_handle : madeLabel(it);
       const post = $('v-post');
-      post.hidden = !it.post_url;
-      if (it.post_url) post.href = it.post_url;
-      $('v-title').textContent = it.title || (it.source === 'motiongraphic' ? 'Motion design MotionGraphic' : 'Motion design de @' + it.author_handle);
-      $('v-chips').replaceChildren(el('span', { text: it.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté' }), el('span', { text: 'Fait avec Claude' }));
+      const postUrl = safePost(it);
+      post.hidden = !postUrl;
+      if (postUrl) { post.href = postUrl; post.replaceChildren(...postLabel(it)); } else post.removeAttribute('href');
+      $('v-title').textContent = it.title || 'Motion design de ' + nameOf(it);
+      $('v-chips').replaceChildren(el('span', { text: it.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté' }), badgeOf(it));
       const block = $('v-prompt-block');
       const p = $('v-prompt');
       block.hidden = !it.prompt_text;
@@ -582,13 +779,13 @@ const API = 'https://studio.motiongraphic.si';
       $('v-copy').textContent = '⧉ Copier';
       const note = $('v-note');
       note.replaceChildren();
-      if (it.post_url) {
-        const a = el('a', { href: it.post_url, target: '_blank', rel: 'noopener', text: 'post de @' + it.author_handle });
+      if (postUrl) {
+        const a = el('a', { href: postUrl, target: '_blank', rel: 'noopener', text: 'post de ' + nameOf(it) });
         if (it.prompt_text) note.append('Ce prompt est tiré du ', a, '.');
         else note.append(WHERE[it.prompt_location] || 'Le prompt est partagé dans le ', a, '.');
       }
       note.hidden = !note.childNodes.length;
-      const meta = [['Modèle', 'Claude'], ['Source', it.source === 'motiongraphic' ? 'MotionGraphic' : 'Communauté']];
+      const meta = [['Modèle', 'Claude'], ['Création', madeLabel(it)]];
       if (it.published_at) meta.push(['Publié', new Date(it.published_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })]);
       $('v-meta').replaceChildren(...meta.flatMap(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]));
       $('v-prev').disabled = current <= 0;
@@ -690,19 +887,14 @@ const API = 'https://studio.motiongraphic.si';
       if (f) dropText.innerHTML = '<strong></strong>', dropText.firstChild.textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' Mo';
     });
 
-    const parsePost = (v) => {
-      try {
-        const u = new URL(v.trim());
-        const host = u.hostname.replace(/^(www\.|mobile\.)/, '');
-        return (host === 'x.com' || host === 'twitter.com') && /^\/[A-Za-z0-9_]{1,15}\/status(es)?\/\d{5,25}/.test(u.pathname);
-      } catch { return false; }
-    };
     const duration = (f) => new Promise((res) => {
       const v = document.createElement('video');
       v.preload = 'metadata';
-      v.onloadedmetadata = () => { URL.revokeObjectURL(v.src); res(v.duration); };
-      v.onerror = () => res(NaN);
-      v.src = URL.createObjectURL(f);
+      const objectUrl = URL.createObjectURL(f);
+      const finish = (d) => { URL.revokeObjectURL(objectUrl); res(d); };
+      v.onloadedmetadata = () => finish(v.duration);
+      v.onerror = () => finish(NaN);
+      v.src = objectUrl;
     });
     const put = (url, file, type) => new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
@@ -722,7 +914,7 @@ const API = 'https://studio.motiongraphic.si';
       const postUrl = String(data.get('post_url') || '');
       const where = data.get('prompt_location');
       const file = fileInput.files[0];
-      if (!parsePost(postUrl)) return (err.textContent = 'Collez le lien d’un post X (https://x.com/compte/status/…).');
+      if (!postUrl.trim()) return (err.textContent = 'Ajoutez le lien de votre post.');
       if (!where) return (err.textContent = 'Indiquez où se trouve le prompt.');
       if (!file) return (err.textContent = 'Ajoutez la vidéo.');
       if (!['video/mp4', 'video/webm'].includes(file.type)) return (err.textContent = 'Vidéo MP4 ou WebM uniquement.');
@@ -735,14 +927,14 @@ const API = 'https://studio.motiongraphic.si';
       try {
         const r = await fetch(API + '/api/showcase/submit', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ post_url: postUrl, prompt_location: where, prompt_text: String(data.get('prompt_text') || '').trim() || undefined, rights: true, type: file.type, size: file.size }),
+          body: JSON.stringify({ post_url: postUrl, handle: String(data.get('handle') || '').trim() || undefined, prompt_location: where, prompt_text: String(data.get('prompt_text') || '').trim() || undefined, rights: true, type: file.type, size: file.size }),
         });
         const j = await r.json().catch(() => ({}));
-        if (!j.ok) throw new Error(j.error || 'Envoi refusé.');
+        if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi refusé.');
         await put(j.upload_url, file, j.content_type || file.type);
         const c = await fetch(API + '/api/showcase/complete', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: j.id }) });
         const cj = await c.json().catch(() => ({}));
-        if (!cj.ok) throw new Error(cj.error || 'La vidéo n’a pas pu être vérifiée.');
+        if (!c.ok || !cj.ok) throw new Error(cj.error || 'La vidéo n’a pas pu être vérifiée.');
         form.hidden = true; done.hidden = false;
         if (window.umami) window.umami.track('video-soumise');
       } catch (x) {

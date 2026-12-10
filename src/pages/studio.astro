@@ -1,0 +1,499 @@
+---
+const title = 'Le Studio MotionGraphic — vos animations Claude, en vidéos pro';
+const description =
+  "Le Studio MotionGraphic transforme les animations créées avec Claude en vidéos MP4 Full HD : calques modifiables, timeline, sons, kit de marque. Bêta privée pour les entreprises SaaS.";
+const API = 'https://studio.motiongraphic.si';
+---
+<!doctype html>
+<html lang="fr" class="boot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content="https://motiongraphic.si/studio/" />
+  <link rel="canonical" href="https://motiongraphic.si/studio/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href={API} />
+  <title>{title}</title>
+  <style is:global>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0a; --panel: #121214; --panel2: #18181b; --line: #26262a; --line2: #34343a;
+      --ink: #f5f5f7; --muted: #9a9aa2; --dim: #6b6b72; --accent: #007aff; --accent2: #3d9bff;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); }
+    html.boot body { visibility: hidden; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1200px, 100% - 40px); margin: 0 auto; }
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+    /* En-tête */
+    header { position: sticky; top: 0; z-index: 20; background: rgba(10,10,10,.78); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+    header.scrolled { border-color: var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; text-decoration: none; font-size: 17px; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; background: #fff; }
+    nav { display: flex; align-items: center; gap: 6px; }
+    nav a.link { padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: 14px; color: var(--muted); }
+    nav a.link:hover, nav a.link[aria-current="page"] { color: var(--ink); background: var(--panel2); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line2); background: transparent; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform .15s, background .15s, border-color .15s; }
+    .btn:hover { border-color: #55555c; background: var(--panel2); }
+    .btn.blue { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.blue:hover { background: var(--accent2); border-color: var(--accent2); }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .5; cursor: default; }
+
+    /* Hero */
+    .hero { position: relative; padding: 84px 0 40px; overflow: hidden; }
+    .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 620px; background: radial-gradient(60% 55% at 50% 0%, rgba(0,122,255,.22), transparent 70%); pointer-events: none; }
+    .hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(70% 60% at 50% 20%, #000 30%, transparent 75%); opacity: .35; pointer-events: none; }
+    .hero .wrap { position: relative; z-index: 1; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line2); border-radius: 999px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: rgba(18,18,20,.7); }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    h1 { margin: 22px auto 0; max-width: 900px; font-size: clamp(38px, 6.6vw, 84px); line-height: .98; letter-spacing: -.055em; font-weight: 750; }
+    h1 em { font-style: normal; color: var(--accent2); }
+    .lead { margin: 22px auto 0; max-width: 640px; color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); line-height: 1.55; }
+    .cta { display: flex; justify-content: center; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+    .note { margin: 14px 0 0; color: var(--dim); font-size: 13px; }
+
+    /* Fenêtre du Studio */
+    .app { position: relative; margin: 56px auto 0; width: min(1080px, 100%); border: 1px solid var(--line2); border-radius: 16px; background: var(--panel); box-shadow: 0 40px 120px -30px rgba(0,122,255,.35), 0 0 0 1px rgba(255,255,255,.02) inset; overflow: hidden; text-align: left; }
+    .app-top { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a40; }
+    .app-title { font-weight: 600; color: var(--ink); }
+    .chip { padding: 3px 8px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+    .chip.beta { background: rgba(0,122,255,.15); color: var(--accent2); }
+    .app-top .grow { flex: 1; }
+    .app-top .tc { padding: 5px 12px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; }
+    .app-top .exp { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line2); color: var(--ink); }
+    .app-body { display: grid; grid-template-columns: 190px minmax(0, 1fr) 190px; min-height: 0; }
+    .side { border-right: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .side.r { border-right: 0; border-left: 1px solid var(--line); }
+    .side h4 { margin: 2px 0 4px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+    .scene { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; }
+    .scene.on { border-color: rgba(0,122,255,.6); color: var(--ink); background: rgba(0,122,255,.08); }
+    .prop { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .prop b { color: var(--ink); font-weight: 500; }
+    .sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line2); }
+    .stage { padding: 18px; background: #0d0d0f; display: grid; place-items: center; }
+    .stage .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+    .stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .stage .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; background: radial-gradient(60% 70% at 50% 100%, rgba(0,122,255,.35), transparent 70%), #000; }
+    .stage .ph span { font-size: clamp(20px, 3.4vw, 40px); font-weight: 700; letter-spacing: -.04em; }
+    .stage .ph span em { font-style: normal; color: var(--accent2); }
+    .tl { border-top: 1px solid var(--line); padding: 10px 14px 14px; font-size: 11px; color: var(--dim); }
+    .ruler { display: flex; justify-content: space-between; padding: 0 0 8px 70px; }
+    .track { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 0; height: 26px; }
+    .lane { position: relative; height: 18px; }
+    .clip { position: absolute; top: 0; height: 18px; border-radius: 5px; font-size: 10px; line-height: 18px; padding: 0 8px; color: #dfe9ff; overflow: hidden; white-space: nowrap; }
+    .clip.m { background: rgba(0,122,255,.28); border: 1px solid rgba(0,122,255,.6); }
+    .clip.s { background: rgba(255,255,255,.07); border: 1px solid var(--line2); color: var(--muted); }
+    .clip.a { background: repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 2px, transparent 2px 5px); border: 1px solid var(--line2); }
+    .head { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--accent); left: 0; animation: head 12s linear infinite; }
+    @keyframes head { from { left: 0; } to { left: 100%; } }
+
+    /* Sections */
+    section.block { padding: 110px 0 0; }
+    .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent2); font-weight: 600; }
+    h2 { margin: 12px 0 0; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.02; letter-spacing: -.045em; font-weight: 700; max-width: 820px; }
+    .sub2 { margin: 16px 0 0; max-width: 620px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+
+    /* Comparaison */
+    .cmp { margin-top: 40px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+    .cmp-row { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; border-top: 1px solid var(--line); }
+    .cmp-row:first-child { border-top: 0; }
+    .cmp-row > div { padding: 18px 22px; font-size: 15px; line-height: 1.45; }
+    .cmp-row > div:first-child { color: var(--muted); }
+    .cmp-row > div:nth-child(2) { color: var(--muted); border-left: 1px solid var(--line); }
+    .cmp-row > div:nth-child(3) { border-left: 1px solid var(--line); background: rgba(0,122,255,.06); }
+    .cmp-row.h > div { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; padding-top: 16px; padding-bottom: 16px; }
+    .cmp-row.h > div:nth-child(3) { color: var(--accent2); }
+    .yes { color: var(--accent2); margin-right: 8px; }
+
+    /* Fonctions */
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
+    .card { border: 1px solid var(--line); border-radius: 16px; padding: 24px; background: linear-gradient(180deg, var(--panel), #0d0d0f); }
+    .card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: rgba(0,122,255,.12); color: var(--accent2); border: 1px solid rgba(0,122,255,.3); }
+    .card .ic svg { width: 19px; height: 19px; }
+    .card h3 { margin: 16px 0 8px; font-size: 17px; letter-spacing: -.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+    /* Étapes */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; counter-reset: s; }
+    .step { position: relative; padding: 26px 24px 24px; border-top: 2px solid var(--line2); }
+    .step::before { counter-increment: s; content: "0" counter(s); display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--accent2); margin-bottom: 14px; }
+    .step:first-child { border-top-color: var(--accent); }
+    .step h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
+    .step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+    /* Cas d'usage */
+    .uses { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .uses span { padding: 11px 16px; border: 1px solid var(--line2); border-radius: 999px; font-size: 14.5px; background: var(--panel); }
+
+    /* Accès */
+    .access { margin: 110px 0 0; border: 1px solid var(--line2); border-radius: 24px; padding: clamp(24px, 5vw, 56px); background: radial-gradient(70% 90% at 100% 0%, rgba(0,122,255,.16), transparent 60%), var(--panel); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); }
+    .access h2 { font-size: clamp(28px, 3.6vw, 44px); }
+    .access ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--muted); font-size: 15px; }
+    .access li::before { content: "✓"; color: var(--accent2); margin-right: 10px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .fields .wide { grid-column: 1 / -1; }
+    label.f { display: block; font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+    .input { width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line2); background: #0d0d0f; color: var(--ink); font-size: 15px; outline: none; transition: border-color .15s; }
+    textarea.input { height: 96px; padding: 12px 14px; resize: vertical; }
+    select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 20px) 20px, calc(100% - 15px) 20px; background-size: 5px 5px; background-repeat: no-repeat; }
+    .input:focus { border-color: var(--accent); }
+    .form-foot { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+    .err { color: #ff6b6b; font-size: 14px; margin: 0; min-height: 1em; }
+    .small { color: var(--dim); font-size: 12.5px; line-height: 1.45; margin: 12px 0 0; }
+    .done { text-align: center; padding: 30px 10px; }
+    .done .big { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); font-size: 26px; }
+    .done h3 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.03em; }
+    .done p { color: var(--muted); margin: 0; line-height: 1.55; }
+
+    footer { margin-top: 110px; border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--dim); font-size: 13px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .app-body { grid-template-columns: minmax(0, 1fr); }
+      .side { display: none; }
+      .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+      .access { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .cmp-row { grid-template-columns: minmax(0, 1fr); }
+      .cmp-row > div:nth-child(2), .cmp-row > div:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .cmp-row > div:first-child { font-weight: 600; color: var(--ink); padding-bottom: 6px; }
+      .cmp-row > div:nth-child(2)::before { content: "Claude seul · "; color: var(--dim); }
+      .cmp-row > div:nth-child(3)::before { content: "Studio + Claude · "; color: var(--accent2); }
+      .cmp-row.h { display: none; }
+      .fields { grid-template-columns: minmax(0, 1fr); }
+      .app-top .exp, .app-top .chip { display: none; }
+      nav a.link { display: none; }
+      nav a.link.keep { display: inline-flex; }
+    }
+    @media (max-width: 420px) { .brand span { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .head { animation: none; } }
+  </style>
+  <script is:inline defer src="https://tracking.handsgraphic.com/script.js" data-website-id="13ec0000-22a6-4b04-8601-0ddd9a3c4c8a"></script>
+</head>
+<body>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="/" data-keep-preview><img src="/favicon.svg" alt="" width="28" height="28" /> <span>motiongraphic.si</span></a>
+      <nav>
+        <a class="link" href="/#galerie" data-keep-preview>Galerie</a>
+        <a class="link keep" href="/studio/" aria-current="page" data-keep-preview>Studio</a>
+        <a class="btn blue" href="#acces">Rejoindre la bêta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow"><i></i> MotionGraphic Studio · Bêta privée</span>
+        <h1>Claude écrit l'animation.<br /><em>Le Studio la rend pro.</em></h1>
+        <p class="lead">
+          Le Studio transforme les animations créées avec Claude en vraies vidéos : calques modifiables, timeline, sons, kit de marque
+          et export MP4 Full HD. Pensé pour les équipes SaaS.
+        </p>
+        <div class="cta">
+          <a class="btn blue" href="#acces">Demander un accès</a>
+          <a class="btn" href="/#galerie" data-keep-preview>Voir la galerie</a>
+        </div>
+        <p class="note">Accès sur invitation, en priorité pour les entreprises SaaS.</p>
+
+        <div class="app" aria-label="Aperçu du Studio MotionGraphic">
+          <div class="app-top">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="app-title" id="app-title">Lancement produit</span>
+            <span class="chip beta">STUDIO · BÊTA</span>
+            <span class="grow"></span>
+            <span class="tc mono" aria-hidden="true">▶ 00:00:12</span>
+            <span class="exp">Exporter MP4 · 1080p · 60</span>
+          </div>
+          <div class="app-body">
+            <aside class="side" aria-hidden="true">
+              <h4>Scènes</h4>
+              <div class="scene on"><span>01 · Intro</span><span class="mono">2.6s</span></div>
+              <div class="scene"><span>02 · Produit</span><span class="mono">3.0s</span></div>
+              <div class="scene"><span>03 · Fonction</span><span class="mono">2.2s</span></div>
+              <div class="scene"><span>04 · Appel</span><span class="mono">2.4s</span></div>
+            </aside>
+            <div class="stage">
+              <div class="screen">
+                <div class="ph" id="ph"><span>Votre produit, <em>en mouvement.</em></span></div>
+                <video id="hero-video" muted loop playsinline preload="metadata" hidden aria-label="Vidéo réalisée avec le Studio MotionGraphic et Claude"></video>
+              </div>
+            </div>
+            <aside class="side r" aria-hidden="true">
+              <h4>Réglages</h4>
+              <div class="prop"><span>Titre</span><b>modifiable</b></div>
+              <div class="prop"><span>Couleur</span><span class="sw" style="background:#007aff"></span></div>
+              <div class="prop"><span>Police</span><b>Kit de marque</b></div>
+              <div class="prop"><span>Vitesse</span><b class="mono">1.0×</b></div>
+              <div class="prop"><span>Flou de mouvement</span><b>Activé</b></div>
+              <div class="prop"><span>Sons</span><b>Activés</b></div>
+            </aside>
+          </div>
+          <div class="tl" aria-hidden="true">
+            <div class="ruler mono"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span></div>
+            <div class="track"><span>Motion</span><div class="lane"><span class="clip m" style="left:0;width:26%">Titre</span><span class="clip m" style="left:27%;width:30%">Produit</span><span class="clip m" style="left:58%;width:20%">Fonction</span><span class="clip m" style="left:79%;width:21%">Appel</span><span class="head"></span></div></div>
+            <div class="track"><span>Médias</span><div class="lane"><span class="clip s" style="left:27%;width:30%">capture-app.png</span></div></div>
+            <div class="track"><span>Audio</span><div class="lane"><span class="clip a" style="left:0;width:100%"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <p class="kicker">Pourquoi le Studio</p>
+        <h2>Claude seul crée une animation. Le Studio en fait une vidéo.</h2>
+        <p class="sub2">Même prompt, même créativité de Claude. Le Studio ajoute tout ce qu'il faut pour publier : retouches, montage, son, marque et export.</p>
+        <div class="cmp" role="table" aria-label="Claude seul comparé au Studio avec Claude">
+          <div class="cmp-row h" role="row"><div role="columnheader"></div><div role="columnheader">Claude seul</div><div role="columnheader">Studio + Claude</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Résultat</div><div role="cell">Une animation en code</div><div role="cell"><span class="yes">✓</span>Une vidéo MP4 Full HD prête à publier</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Retouches</div><div role="cell">En reformulant le prompt</div><div role="cell"><span class="yes">✓</span>Textes, couleurs, icônes, images et listes modifiables directement</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Montage</div><div role="cell">—</div><div role="cell"><span class="yes">✓</span>Timeline, scènes, transitions et timing</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Son</div><div role="cell">—</div><div role="cell"><span class="yes">✓</span>Sons intégrés et piste musicale</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Marque</div><div role="cell">À préciser à chaque prompt</div><div role="cell"><span class="yes">✓</span>Kit de marque appliqué à tout le projet</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Formats</div><div role="cell">À refaire pour chaque format</div><div role="cell"><span class="yes">✓</span>16:9, 9:16 et 1:1</div></div>
+          <div class="cmp-row" role="row"><div role="cell">Export</div><div role="cell">Capture vidéo de l'écran</div><div role="cell"><span class="yes">✓</span>Rendu dans le cloud, en 30 ou 60 images par seconde</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <p class="kicker">Fonctions</p>
+        <h2>Tout le motion design, sans quitter le navigateur.</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+            <h3>Animations écrites par Claude</h3>
+            <p>Connecté à votre Studio, Claude crée les scènes et les animations sur mesure à partir de votre demande.</p>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+            <h3>Calques modifiables</h3>
+            <p>Chaque partie d'une animation se sélectionne et se modifie : textes, couleurs, icônes, images, listes. Dégroupez, ajustez, regroupez.</p>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v5M14 10v9"/></svg></div>
+            <h3>Timeline multi-pistes</h3>
+            <p>Scènes, transitions, calques, médias et audio sur une timeline précise, avec aimantation et réglage du timing.</p>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>Sons et musique</h3>
+            <p>Sons intégrés synchronisés avec l'animation et piste musicale, mixés automatiquement à l'export.</p>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M8.6 10.6l2.9-2.6M8.8 13.3l6.6 1.6"/></svg></div>
+            <h3>Kit de marque</h3>
+            <p>Vos couleurs et vos polices appliquées à toutes les scènes, pour des vidéos cohérentes avec votre produit.</p>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+            <h3>Export MP4 Full HD</h3>
+            <p>Rendu dans le cloud, en 30 ou 60 images par seconde, aux formats 16:9, 9:16 et 1:1. Publiez ensuite en un clic dans la galerie.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <p class="kicker">Comment ça marche</p>
+        <h2>De l'idée à la vidéo, en trois étapes.</h2>
+        <div class="steps">
+          <div class="step">
+            <h3>Décrivez votre vidéo à Claude</h3>
+            <p>Connecté à votre Studio, Claude crée les scènes, les textes et les animations.</p>
+          </div>
+          <div class="step">
+            <h3>Ajustez dans le Studio</h3>
+            <p>Textes, couleurs, timing, sons et marque : tout se modifie sans réécrire de prompt.</p>
+          </div>
+          <div class="step">
+            <h3>Exportez et publiez</h3>
+            <p>MP4 Full HD rendu dans le cloud, prêt pour votre site, vos réseaux et vos présentations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <p class="kicker">Pour les équipes SaaS</p>
+        <h2>Les vidéos dont votre produit a besoin.</h2>
+        <div class="uses">
+          <span>Lancement de produit</span>
+          <span>Annonce de fonctionnalité</span>
+          <span>Démo produit</span>
+          <span>Réseaux sociaux (formats verticaux)</span>
+          <span>Onboarding et tutoriels</span>
+          <span>Page d'accueil et présentations</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="acces">
+      <div class="access">
+        <div>
+          <p class="kicker">Bêta privée</p>
+          <h2>Demandez votre accès au Studio.</h2>
+          <p class="sub2">La bêta est ouverte sur invitation, en priorité aux entreprises SaaS. Nous vous écrivons quand votre accès est prêt.</p>
+          <ul>
+            <li>Invitation personnelle par email</li>
+            <li>Accès au Studio et à l'export MP4 Full HD</li>
+            <li>Vos retours orientent les prochaines fonctions</li>
+          </ul>
+        </div>
+        <div>
+          <form id="access-form" novalidate>
+            <div class="fields">
+              <div>
+                <label class="f" for="a-email">Email professionnel *</label>
+                <input class="input" type="email" id="a-email" name="email" autocomplete="email" maxlength="254" required />
+              </div>
+              <div>
+                <label class="f" for="a-company">Entreprise *</label>
+                <input class="input" id="a-company" name="company" autocomplete="organization" maxlength="120" required />
+              </div>
+              <div>
+                <label class="f" for="a-website">Site web</label>
+                <input class="input" id="a-website" name="website" inputmode="url" autocomplete="url" maxlength="300" placeholder="exemple.com" />
+              </div>
+              <div>
+                <label class="f" for="a-team">Taille de l'équipe</label>
+                <select class="input" id="a-team" name="team_size">
+                  <option value="">Choisir…</option>
+                  <option value="1">1</option>
+                  <option value="2-10">2–10</option>
+                  <option value="11-50">11–50</option>
+                  <option value="51-200">51–200</option>
+                  <option value="200+">200+</option>
+                </select>
+              </div>
+              <div class="wide">
+                <label class="f" for="a-use">Quelles vidéos voulez-vous créer ?</label>
+                <textarea class="input" id="a-use" name="use_case" maxlength="2000" placeholder="Ex. lancement de notre nouvelle fonctionnalité, vidéos pour LinkedIn…"></textarea>
+              </div>
+              <div style="display:none" aria-hidden="true">
+                <label for="a-company-url">Company URL</label>
+                <input type="text" id="a-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+              </div>
+            </div>
+            <div class="form-foot">
+              <button class="btn blue" type="submit" id="a-send">Demander un accès</button>
+              <p class="err" id="a-err" role="alert"></p>
+            </div>
+            <p class="small">* Champs obligatoires. Ces informations servent uniquement à traiter votre demande et à vous contacter par email.</p>
+          </form>
+          <div class="done" id="a-done" hidden>
+            <div class="big" aria-hidden="true">✓</div>
+            <h3 tabindex="-1" id="a-done-title">Demande reçue</h3>
+            <p>Merci ! Nous vous envoyons votre invitation par email dès qu'une place se libère.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© motiongraphic.si — motion design avec Claude</span>
+      <span>#MadeWithMotionGraphic</span>
+    </div>
+  </footer>
+
+  <script is:inline define:vars={{ API }}>
+    const $ = (id) => document.getElementById(id);
+    const preview = new URLSearchParams(location.search).has('apercu');
+
+    // Même règle que l'accueil : en mode maintenance, la page n'est visible qu'en aperçu (?apercu=1).
+    const reveal = () => document.documentElement.classList.remove('boot');
+    if (preview) {
+      reveal();
+      document.querySelectorAll('[data-keep-preview]').forEach((a) => {
+        const u = new URL(a.getAttribute('href'), location.origin);
+        u.searchParams.set('apercu', '1');
+        a.setAttribute('href', u.pathname + u.search + u.hash);
+      });
+    } else {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 4000);
+      fetch(API + '/api/site-settings', { signal: ctrl.signal })
+        .then((r) => r.json())
+        .then((j) => { if (j && j.home_mode === 'gallery') reveal(); else location.replace('/'); })
+        .catch(() => reveal())
+        .finally(() => clearTimeout(t));
+    }
+
+    const header = $('top');
+    addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+    // Vidéo de la fenêtre : la dernière création « Studio + Claude » de la galerie.
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    fetch(API + '/api/showcase')
+      .then((r) => r.json())
+      .then((j) => {
+        const it = (j.items || []).find((i) => i.made_with === 'studio' && i.video_url);
+        if (!it) return;
+        const v = $('hero-video');
+        v.src = it.video_url;
+        v.hidden = false;
+        $('ph').hidden = true;
+        if (it.title) $('app-title').textContent = it.title;
+        if (!reduced) v.play().catch(() => {});
+      })
+      .catch(() => {});
+
+    // Demande d'accès à la bêta (même API que le formulaire de l'accueil).
+    const form = $('access-form'), err = $('a-err'), send = $('a-send');
+    const fields = ['email', 'company', 'website', 'team_size', 'use_case', 'company_url'];
+    let busy = false;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (busy) return;
+      err.textContent = '';
+      const data = new FormData(form);
+      const payload = Object.fromEntries(fields.map((k) => [k, String(data.get(k) || '').trim()]));
+      payload.source = 'Page Studio';
+      busy = true;
+      send.disabled = true;
+      send.textContent = 'Envoi…';
+      try {
+        const r = await fetch(API + '/api/beta/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const j = await r.json().catch(() => ({}));
+        if ((r.status === 201 || r.status === 200) && j.ok === true) {
+          form.hidden = true;
+          $('a-done').hidden = false;
+          $('a-done-title').focus();
+          if (window.umami) window.umami.track('beta-demande-studio');
+        } else {
+          err.textContent = typeof j.error === 'string' && j.error ? j.error
+            : r.status === 429 ? 'Trop de demandes. Réessayez plus tard.'
+            : r.status === 503 ? 'La bêta privée n’est pas encore ouverte. Réessayez plus tard.'
+            : 'Impossible d’envoyer votre demande. Réessayez dans quelques instants.';
+        }
+      } catch {
+        err.textContent = 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.';
+      } finally {
+        busy = false;
+        send.disabled = false;
+        send.textContent = 'Demander un accès';
+      }
+    });
+  </script>
+</body>
+</html>

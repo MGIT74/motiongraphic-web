@@ -147,8 +147,11 @@ const API = 'https://studio.motiongraphic.si';
     .platform-icon { width: 18px; height: 18px; flex: none; display: inline-grid; place-items: center; background: var(--soft); color: var(--ink); border-radius: 4px; font-size: 12px; font-weight: 800; }
     .studio-submit-note { padding: 12px 14px; border-radius: 10px; background: #eef6ff; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
     .studio-submit-note a { color: #005fc7; }
-    @media (max-width: 600px) {
+    /* La grille passe à une colonne avant 600 px : une carte Studio sur 2 colonnes déborderait. */
+    @media (max-width: 680px) {
       .card[data-made="studio"] { grid-column: span 1; }
+    }
+    @media (max-width: 600px) {
       .pair-column ul { font-size: 12px; padding-left: 13px; }
       .pair-column h3 { font-size: 13px; }
       .pair-controls .btn { font-size: 12px; padding: 0 10px; }

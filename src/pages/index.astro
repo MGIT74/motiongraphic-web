@@ -45,6 +45,13 @@ const API = 'https://studio.motiongraphic.si';
     .btn.dark:hover { background: #262629; }
     .btn:active { transform: scale(.98); }
     .btn:disabled { opacity: .5; cursor: default; }
+    .beta-note { margin: 14px 0 0; max-width: 520px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    #beta { width: min(640px, 100% - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+    .beta-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+    .beta-fields .wide { grid-column: 1 / -1; }
+    .beta-help { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+    #beta .dlg-foot { flex-wrap: wrap; }
+    #beta .done h2:focus { outline: none; }
 
     /* Maintenance : nom en machine à écrire (visible seulement en mode maintenance) */
     .maint { display: none; }
@@ -270,10 +277,21 @@ const API = 'https://studio.motiongraphic.si';
     .done p { color: var(--muted); margin: 0 0 20px; line-height: 1.5; }
     .done .big { font-size: 38px; }
 
+    @media (max-width: 760px) {
+      .bar { height: auto; min-height: 64px; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+      nav { flex-wrap: wrap; }
+    }
     @media (max-width: 640px) {
       nav a.link { display: none; }
       nav .btn { height: 36px; padding: 0 14px; font-size: 13px; }
       .brand { font-size: 15px; }
+      .beta-fields { grid-template-columns: minmax(0, 1fr); }
+      #beta .dlg-body { padding-inline: 18px; }
+      #beta .dlg-foot { padding-inline: 18px; }
+    }
+    @media (max-width: 480px) {
+      header .bar nav { width: 100%; }
+      header nav .btn { padding-inline: 10px; font-size: 12px; }
       .search { height: 52px; }
     }
     @media (max-width: 900px) {
@@ -290,7 +308,8 @@ const API = 'https://studio.motiongraphic.si';
       <nav>
         <a class="link" href="#galerie">Galerie</a>
         <a class="link" href="https://studio.motiongraphic.si/studio">Studio</a>
-        <button class="btn dark" type="button" data-open-submit>Soumettre une vidéo</button>
+        <button class="btn" type="button" data-open-submit>Soumettre une vidéo</button>
+        <button class="btn dark" type="button" data-open-beta>Rejoindre la bêta</button>
       </nav>
     </div>
   </header>
@@ -304,9 +323,11 @@ const API = 'https://studio.motiongraphic.si';
         <h1>Écrit par Claude.<br /><em>Monté par vous.</em></h1>
         <p class="lead">Chaque vidéo de la galerie sort d'un prompt. Regardez-la, copiez le prompt, puis retouchez-la image par image dans le Studio.</p>
         <div class="cta">
-          <a class="btn dark" href="#galerie">Voir la galerie</a>
+          <button class="btn dark" type="button" data-open-beta>Rejoindre la bêta</button>
+          <a class="btn" href="#galerie">Voir la galerie</a>
           <a class="btn" href="https://studio.motiongraphic.si/studio">Ouvrir le Studio</a>
         </div>
+        <p class="beta-note">Bêta privée pour les entreprises SaaS. Nous vous écrivons quand votre accès est prêt.</p>
       </div>
       <div class="feature" id="feature" hidden>
         <button class="screen" type="button" id="f-open" aria-label="Voir la vidéo à la une">
@@ -450,6 +471,76 @@ const API = 'https://studio.motiongraphic.si';
       <h2>Merci, c'est reçu !</h2>
       <p>Votre vidéo sera relue à la main, puis publiée dans la galerie.</p>
       <button class="btn dark" type="button" data-close>Fermer</button>
+    </div>
+  </dialog>
+
+  <dialog id="beta" aria-labelledby="beta-title">
+    <form id="beta-form" method="dialog" novalidate>
+      <div class="dlg-body">
+        <div class="dlg-head">
+          <h2 id="beta-title">Rejoindre la bêta privée</h2>
+          <button class="x" type="button" data-beta-close aria-label="Fermer">×</button>
+        </div>
+        <p class="sub">Bêta privée pour les entreprises SaaS. Nous vous écrivons quand votre accès est prêt.</p>
+        <div class="beta-fields">
+          <div>
+            <label class="f" for="beta-email">Email *</label>
+            <input class="input" type="email" id="beta-email" name="email" autocomplete="email" maxlength="254" required aria-describedby="beta-email-help" />
+            <p class="beta-help" id="beta-email-help">Email professionnel recommandé, personnel accepté.</p>
+          </div>
+          <div>
+            <label class="f" for="beta-company">Entreprise *</label>
+            <input class="input" id="beta-company" name="company" autocomplete="organization" maxlength="120" required />
+          </div>
+          <div>
+            <label class="f" for="beta-name">Nom (facultatif)</label>
+            <input class="input" id="beta-name" name="name" autocomplete="name" maxlength="80" />
+          </div>
+          <div>
+            <label class="f" for="beta-role">Fonction (facultatif)</label>
+            <input class="input" id="beta-role" name="role" autocomplete="organization-title" maxlength="80" />
+          </div>
+          <div>
+            <label class="f" for="beta-website">Site web (facultatif)</label>
+            <input class="input" id="beta-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="exemple.com" />
+          </div>
+          <div>
+            <label class="f" for="beta-team">Taille de l’équipe (facultatif)</label>
+            <select class="input" id="beta-team" name="team_size">
+              <option value="">Choisir…</option>
+              <option value="1">1</option>
+              <option value="2-10">2–10</option>
+              <option value="11-50">11–50</option>
+              <option value="51-200">51–200</option>
+              <option value="200+">200+</option>
+            </select>
+          </div>
+          <div class="wide">
+            <label class="f" for="beta-use">Votre usage envisagé (facultatif)</label>
+            <textarea class="input area" id="beta-use" name="use_case" rows="3" maxlength="2000" placeholder="Ex. vidéos de présentation produit, tutoriels…"></textarea>
+          </div>
+          <div class="wide">
+            <label class="f" for="beta-source">Comment nous avez-vous connus ? (facultatif)</label>
+            <input class="input" id="beta-source" name="source" maxlength="80" />
+          </div>
+          <div style="display:none" aria-hidden="true">
+            <label for="beta-company-url">Company URL</label>
+            <input type="text" id="beta-company-url" name="company_url" tabindex="-1" autocomplete="off" />
+          </div>
+        </div>
+        <p class="beta-help">* Champs obligatoires. Ces informations servent à traiter votre demande d’accès et à vous contacter par email.</p>
+        <p class="err" id="beta-err" role="alert"></p>
+      </div>
+      <div class="dlg-foot">
+        <button class="btn" type="button" data-beta-close>Annuler</button>
+        <button class="btn dark" type="submit" id="beta-send">Envoyer ma demande</button>
+      </div>
+    </form>
+    <div class="done" id="beta-done" hidden>
+      <div class="big" aria-hidden="true">✓</div>
+      <h2 id="beta-success-title" tabindex="-1">Merci !</h2>
+      <p>Votre demande est bien reçue. Nous vous envoyons votre invitation par email dès qu'une place se libère.</p>
+      <button class="btn dark" type="button" data-beta-close>Fermer</button>
     </div>
   </dialog>
 
@@ -946,6 +1037,74 @@ const API = 'https://studio.motiongraphic.si';
         busy = false; send.disabled = false; send.textContent = 'Envoyer';
       }
     });
+
+    /* ---------- Demande d’accès à la bêta privée ---------- */
+    (() => {
+      const dialog = $('beta'), form = $('beta-form'), done = $('beta-done');
+      const err = $('beta-err'), send = $('beta-send');
+      const fields = ['email', 'company', 'name', 'role', 'website', 'team_size', 'use_case', 'source', 'company_url'];
+      let busy = false, opener = null;
+      document.querySelectorAll('[data-open-beta]').forEach((button) => button.addEventListener('click', () => {
+        if (dialog.open) return;
+        opener = button;
+        form.reset();
+        form.hidden = false;
+        done.hidden = true;
+        err.textContent = '';
+        dialog.setAttribute('aria-labelledby', 'beta-title');
+        dialog.showModal();
+        $('beta-email').focus();
+      }));
+      dialog.querySelectorAll('[data-beta-close]').forEach((button) => button.addEventListener('click', () => { if (!busy) dialog.close(); }));
+      dialog.addEventListener('cancel', (event) => { if (busy) event.preventDefault(); });
+      dialog.addEventListener('click', (event) => { if (event.target === dialog && !busy) dialog.close(); });
+      dialog.addEventListener('close', () => { form.reset(); err.textContent = ''; opener?.focus(); });
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (busy || form.hidden) return;
+        err.textContent = '';
+        const data = new FormData(form);
+        const payload = Object.fromEntries(fields.map((key) => [key, String(data.get(key) || '').trim()]));
+        // Seul le serveur décide de la validité et fournit le message d'erreur.
+        busy = true;
+        send.disabled = true;
+        send.textContent = 'Envoi…';
+        form.setAttribute('aria-busy', 'true');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(API + '/api/beta/request', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal,
+          });
+          const result = await response.json().catch(() => ({}));
+          // 200 est la réponse neutre du honeypot ; 201 pour une demande normale.
+          if ((response.status === 201 || response.status === 200) && result?.ok === true) {
+            form.reset();
+            form.hidden = true;
+            done.hidden = false;
+            dialog.setAttribute('aria-labelledby', 'beta-success-title');
+            $('beta-success-title').focus();
+          } else {
+            err.textContent = typeof result?.error === 'string' && result.error
+              ? result.error
+              : response.status === 429 ? 'Trop de demandes. Réessayez plus tard.'
+              : response.status === 503 ? 'La bêta privée n’est pas encore ouverte. Réessayez plus tard.'
+              : 'Impossible d’envoyer votre demande. Réessayez dans quelques instants.';
+          }
+        } catch {
+          err.textContent = 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.';
+        } finally {
+          clearTimeout(timer);
+          busy = false;
+          send.disabled = false;
+          send.textContent = 'Envoyer ma demande';
+          form.removeAttribute('aria-busy');
+        }
+      });
+    })();
   </script>
 </body>
 </html>

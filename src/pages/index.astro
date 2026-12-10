@@ -39,6 +39,10 @@ const API = 'https://studio.motiongraphic.si';
     nav { display: flex; align-items: center; gap: 6px; }
     nav a.link { padding: 8px 12px; border-radius: 999px; text-decoration: none; font-size: 14px; color: var(--muted); }
     nav a.link:hover { color: var(--ink); background: var(--soft); }
+    /* Lien vers la page Studio : pastille noire, ton « pro » */
+    .studio-link { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px; background: #0a0a0a; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .studio-link i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .studio-link:hover { background: #262629; }
     .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap; transition: transform .15s, background .15s, border-color .15s; }
     .btn:hover { border-color: #cfcfd4; }
     .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -307,6 +311,7 @@ const API = 'https://studio.motiongraphic.si';
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> motiongraphic.si</a>
       <nav>
         <a class="link" href="#galerie">Galerie</a>
+        <a class="studio-link" href="/studio/" data-keep-preview><i aria-hidden="true"></i>Studio</a>
         <button class="btn" type="button" data-open-submit>Soumettre une vidéo</button>
         <button class="btn dark" type="button" data-open-beta>Rejoindre la bêta</button>
       </nav>
@@ -816,6 +821,7 @@ const API = 'https://studio.motiongraphic.si';
     };
     // Réglage de l'admin (Paramètres du site) : maintenance ou galerie. ?apercu=1 force la galerie.
     const forced = new URLSearchParams(location.search).has('apercu');
+    if (forced) document.querySelectorAll('[data-keep-preview]').forEach((a) => a.setAttribute('href', a.getAttribute('href') + '?apercu=1'));
     const reveal = () => { document.documentElement.classList.remove('boot'); loadGallery(); };
     if (forced) reveal();
     else {

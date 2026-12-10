@@ -307,7 +307,6 @@ const API = 'https://studio.motiongraphic.si';
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /> motiongraphic.si</a>
       <nav>
         <a class="link" href="#galerie">Galerie</a>
-        <a class="link" href="https://studio.motiongraphic.si/studio">Studio</a>
         <button class="btn" type="button" data-open-submit>Soumettre une vidéo</button>
         <button class="btn dark" type="button" data-open-beta>Rejoindre la bêta</button>
       </nav>
@@ -325,7 +324,6 @@ const API = 'https://studio.motiongraphic.si';
         <div class="cta">
           <button class="btn dark" type="button" data-open-beta>Rejoindre la bêta</button>
           <a class="btn" href="#galerie">Voir la galerie</a>
-          <a class="btn" href="https://studio.motiongraphic.si/studio">Ouvrir le Studio</a>
         </div>
         <p class="beta-note">Bêta privée pour les entreprises SaaS. Nous vous écrivons quand votre accès est prêt.</p>
       </div>
@@ -427,7 +425,7 @@ const API = 'https://studio.motiongraphic.si';
           <button class="x" type="button" data-close aria-label="Fermer">×</button>
         </div>
         <p class="sub">Vous avez fait un motion design avec Claude seul ? Envoyez votre vidéo et le lien de votre post public. Partagez votre création avec #MadeWithMotionGraphic.</p>
-        <p class="studio-submit-note">Fait avec le Studio ? <a href="https://studio.motiongraphic.si">Publiez directement depuis le Studio après l’export</a>, avec le badge Studio + Claude.</p>
+        <p class="studio-submit-note">Fait avec le Studio ? Publiez directement depuis le Studio après l’export, avec le badge Studio + Claude.</p>
         <ul class="checks">
           <li>Le post contient une vidéo faite avec Claude.</li>
           <li>Le prompt ou le skill utilisé est partagé publiquement.</li>
@@ -712,7 +710,12 @@ const API = 'https://studio.motiongraphic.si';
       seek.disabled = true;
       const status = el('p', { class: 'pair-status', role: 'status', text: 'Lecture synchronisée, sans son.' });
       card.append(el('div', { class: 'pair-controls' }, [play, restart, seek,
-        el('a', { class: 'btn', href: 'https://studio.motiongraphic.si', text: 'Essayer le Studio ↗' }),
+        // Bêta privée : pas de lien vers la connexion du Studio, on propose de rejoindre la bêta.
+        (() => {
+          const b = el('button', { class: 'btn', type: 'button', text: 'Rejoindre la bêta' });
+          b.addEventListener('click', () => document.querySelector('header [data-open-beta]')?.click());
+          return b;
+        })(),
       ]), status);
       const [left, right] = videos;
       let playing = false, generation = 0;

@@ -161,6 +161,26 @@ const API = 'https://studio.motiongraphic.si';
     .platform-icon { width: 18px; height: 18px; flex: none; display: inline-grid; place-items: center; background: var(--soft); color: var(--ink); border-radius: 4px; font-size: 12px; font-weight: 800; }
     .studio-submit-note { padding: 12px 14px; border-radius: 10px; background: #eef6ff; font-size: 14px; line-height: 1.5; margin: 0 0 16px; }
     .studio-submit-note a { color: #005fc7; }
+    #submit .studio-submit-note { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: #1c3d66; }
+    #submit .studio-submit-note .dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #007aff; box-shadow: 0 0 0 4px rgba(0,122,255,.15); }
+    #submit .step { margin-top: 20px; }
+    #submit .step-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    #submit .step-h label { font-weight: 650; font-size: 15px; letter-spacing: -.01em; }
+    #submit .num { flex: none; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; }
+    #submit .opt { margin-left: auto; font-size: 12px; color: var(--muted); background: var(--soft); padding: 3px 8px; border-radius: 99px; }
+    #submit .hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    #submit .more { margin-top: 10px; font-size: 13.5px; }
+    #submit .more summary { cursor: pointer; color: var(--muted); width: fit-content; }
+    #submit .more summary:hover { color: var(--ink); }
+    #submit .more[open] summary { margin-bottom: 8px; }
+    #submit .drop { min-height: 132px; padding: 22px 18px; background: #fcfcfd; overflow: hidden; }
+    #submit .drop.has-file { border-style: solid; border-color: var(--ink); }
+    #submit .drop-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: var(--soft); color: var(--ink); }
+    #submit .drop-icon svg { width: 20px; height: 20px; }
+    #submit .drop-hint { font-size: 12.5px; }
+    #submit #drop-preview { max-height: 160px; max-width: 100%; border-radius: 8px; background: #0a0a0a; }
+    #submit .drop.has-file .drop-icon { display: none; }
+    #submit .area { min-height: 96px; }
     /* La grille passe à une colonne avant 600 px : une carte Studio sur 2 colonnes déborderait. */
     @media (max-width: 680px) {
       .card[data-made="studio"] { grid-column: span 1; }
@@ -432,35 +452,33 @@ const API = 'https://studio.motiongraphic.si';
           <h2 id="submit-title">Soumettre une vidéo</h2>
           <button class="x" type="button" data-close aria-label="Fermer">×</button>
         </div>
-        <p class="sub">Vous avez fait un motion design avec Claude seul ? Envoyez votre vidéo et le lien de votre post public. Partagez votre création avec #MadeWithMotionGraphic.</p>
-        <p class="studio-submit-note">Fait avec le Studio ? Publiez directement depuis le Studio après l’export, avec le badge Studio + Claude.</p>
-        <ul class="checks">
-          <li>Le post contient une vidéo faite avec Claude.</li>
-          <li>Le prompt ou le skill utilisé est partagé publiquement.</li>
-          <li>Chaque envoi est relu à la main avant d'être publié.</li>
-        </ul>
+        <p class="sub">Partagez un motion design fait avec Claude. Chaque vidéo est relue à la main avant d’être publiée dans la galerie.</p>
+        <p class="studio-submit-note"><span class="dot" aria-hidden="true"></span><span>Fait avec le Studio ? Publiez-la directement depuis le Studio après l’export : elle reçoit le badge <strong>Studio + Claude</strong>.</span></p>
 
-        <label class="f" for="post">Lien du post</label>
-        <input class="input" id="post" name="post_url" type="url" inputmode="url" placeholder="https://…" autocomplete="off" maxlength="500" required />
-        <p class="v-note">X, Instagram, LinkedIn, TikTok, YouTube, Behance, Dribbble, Threads ou Bluesky.</p>
-        <label class="f" for="handle">Pseudo <span style="font-weight:400;color:var(--muted)">(facultatif, si absent du lien)</span></label>
-        <input class="input" id="handle" name="handle" type="text" maxlength="61" placeholder="@votre_pseudo" autocomplete="off" />
+        <div class="step">
+          <div class="step-h"><span class="num">1</span><label for="file">Votre vidéo</label></div>
+          <div class="drop" id="drop">
+            <input id="file" name="file" type="file" accept="video/mp4,video/webm" required />
+            <video id="drop-preview" muted loop playsinline aria-hidden="true" hidden></video>
+            <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+            <span id="drop-text"><strong>Choisir un fichier</strong> ou le déposer ici</span>
+            <span class="drop-hint">MP4 ou WebM · 60 s max · 25 Mo max · tous formats (9:16, 1:1, 16:9)</span>
+          </div>
+        </div>
 
-        <fieldset>
-          <legend>Où se trouve le prompt ou le skill ?</legend>
-          <label class="radio"><input type="radio" name="prompt_location" value="main" required /> Dans le post</label>
-          <label class="radio"><input type="radio" name="prompt_location" value="comments" /> En commentaire</label>
-          <label class="radio"><input type="radio" name="prompt_location" value="separate" /> Dans un autre post</label>
-        </fieldset>
+        <div class="step">
+          <div class="step-h"><span class="num">2</span><label for="post">Lien de votre post public</label></div>
+          <input class="input" id="post" name="post_url" type="url" inputmode="url" placeholder="https://…" autocomplete="off" maxlength="500" required />
+          <p class="hint">X, Instagram, LinkedIn, TikTok, YouTube, Behance, Dribbble, Threads ou Bluesky. Ajoutez #MadeWithMotionGraphic à votre post.</p>
+          <details class="more">
+            <summary>Votre pseudo n’apparaît pas dans le lien ?</summary>
+            <input class="input" id="handle" name="handle" type="text" maxlength="61" placeholder="@votre_pseudo" autocomplete="off" aria-label="Pseudo" />
+          </details>
+        </div>
 
-        <label class="f" for="ptext">Prompt <span style="font-weight:400;color:var(--muted)">(optionnel — affiché avec un bouton Copier)</span></label>
-        <textarea class="input area" id="ptext" name="prompt_text" rows="3" maxlength="8000" placeholder="Collez ici le prompt ou le skill utilisé"></textarea>
-
-        <label class="f" for="file">Vidéo</label>
-        <div class="drop" id="drop">
-          <input id="file" name="file" type="file" accept="video/mp4,video/webm" required />
-          <span id="drop-text"><strong>Choisir un fichier</strong> ou le déposer ici</span>
-          <span>MP4 ou WebM · 60 s maximum · 25 Mo maximum</span>
+        <div class="step">
+          <div class="step-h"><span class="num">3</span><label for="ptext">Prompt ou skill utilisé</label><span class="opt">facultatif</span></div>
+          <textarea class="input area" id="ptext" name="prompt_text" rows="4" maxlength="8000" placeholder="Collez ici le prompt ou le skill : il sera affiché avec un bouton Copier pour inspirer les autres."></textarea>
         </div>
 
         <label class="consent"><input type="checkbox" id="rights" required /> <span>Cette vidéo est la mienne et j'accepte qu'elle soit affichée sur motiongraphic.si avec un lien vers mon post.</span></label>
@@ -998,12 +1016,13 @@ const API = 'https://studio.motiongraphic.si';
     const bar = document.getElementById('progress');
     let busy = false;
 
-    const reset = () => { form.reset(); form.hidden = false; done.hidden = true; err.textContent = ''; dropText.innerHTML = '<strong>Choisir un fichier</strong> ou le déposer ici'; bar.style.display = 'none'; bar.firstElementChild.style.width = '0'; };
+    const reset = () => { form.reset(); form.hidden = false; done.hidden = true; err.textContent = ''; dropText.innerHTML = '<strong>Choisir un fichier</strong> ou le déposer ici'; bar.style.display = 'none'; bar.firstElementChild.style.width = '0'; showPreview(null); };
     document.addEventListener('click', (e) => {
-      if (e.target.closest('[data-open-submit]')) { reset(); dlg.showModal(); document.getElementById('post').focus(); }
+      if (e.target.closest('[data-open-submit]')) { reset(); dlg.showModal(); document.getElementById('file').focus(); }
       if (e.target.closest('[data-close]') && !busy) dlg.close();
     });
     dlg.addEventListener('cancel', (e) => { if (busy) e.preventDefault(); });
+    dlg.addEventListener('close', () => document.getElementById('drop-preview').pause());
     dlg.addEventListener('click', (e) => { if (e.target === dlg && !busy) dlg.close(); });
 
     ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, () => drop.classList.add('over')));
@@ -1011,7 +1030,22 @@ const API = 'https://studio.motiongraphic.si';
     fileInput.addEventListener('change', () => {
       const f = fileInput.files[0];
       if (f) dropText.innerHTML = '<strong></strong>', dropText.firstChild.textContent = f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' Mo';
+      showPreview(f);
     });
+    // Aperçu de la vidéo choisie, dans son format réel.
+    const preview = document.getElementById('drop-preview');
+    let previewUrl = null;
+    function showPreview(f) {
+      if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+      preview.pause(); preview.removeAttribute('src');
+      const ok = f && ['video/mp4', 'video/webm'].includes(f.type);
+      preview.hidden = !ok;
+      drop.classList.toggle('has-file', !!ok);
+      if (!ok) return;
+      previewUrl = URL.createObjectURL(f);
+      preview.src = previewUrl;
+      preview.play().catch(() => {});
+    }
 
     const duration = (f) => new Promise((res) => {
       const v = document.createElement('video');
@@ -1038,10 +1072,8 @@ const API = 'https://studio.motiongraphic.si';
       err.textContent = '';
       const data = new FormData(form);
       const postUrl = String(data.get('post_url') || '');
-      const where = data.get('prompt_location');
       const file = fileInput.files[0];
       if (!postUrl.trim()) return (err.textContent = 'Ajoutez le lien de votre post.');
-      if (!where) return (err.textContent = 'Indiquez où se trouve le prompt.');
       if (!file) return (err.textContent = 'Ajoutez la vidéo.');
       if (!['video/mp4', 'video/webm'].includes(file.type)) return (err.textContent = 'Vidéo MP4 ou WebM uniquement.');
       if (file.size > 25 * 1024 * 1024) return (err.textContent = 'Vidéo trop lourde : 25 Mo maximum.');
@@ -1053,7 +1085,7 @@ const API = 'https://studio.motiongraphic.si';
       try {
         const r = await fetch(API + '/api/showcase/submit', {
           method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ post_url: postUrl, handle: String(data.get('handle') || '').trim() || undefined, prompt_location: where, prompt_text: String(data.get('prompt_text') || '').trim() || undefined, rights: true, type: file.type, size: file.size }),
+          body: JSON.stringify({ post_url: postUrl, handle: String(data.get('handle') || '').trim() || undefined, prompt_text: String(data.get('prompt_text') || '').trim() || undefined, rights: true, type: file.type, size: file.size }),
         });
         const j = await r.json().catch(() => ({}));
         if (!r.ok || !j.ok) throw new Error(j.error || 'Envoi refusé.');

@@ -104,7 +104,7 @@ const API = 'https://studio.motiongraphic.si';
     .pause:hover { color: var(--ink); }
 
     /* Grille régulière */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 28px; padding-bottom: 90px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 28px; padding-bottom: 90px; align-items: start; }
     .card { display: block; min-width: 0; }
     .media { position: relative; overflow: hidden; border-radius: 10px; background: var(--soft); aspect-ratio: 4 / 3; }
     .media video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -133,6 +133,9 @@ const API = 'https://studio.motiongraphic.si';
     .media > .made-badge { position: absolute; top: 10px; left: 10px; z-index: 1; }
     .card[data-made="studio"] { grid-column: span 2; }
     .card[data-made="studio"] .media { aspect-ratio: 16 / 9; }
+    /* Format réel de la vidéo (lu dans ses métadonnées) : 9:16 reste vertical, 1:1 carré, sans recadrage. */
+    .card[data-ratio] .media { aspect-ratio: var(--ratio); }
+    .card[data-orient="portrait"], .card[data-orient="square"] { grid-column: span 1; }
     .card .meta { flex-wrap: wrap; }
     .card .who { flex: 1; }
     .card-title { display: block; margin-top: 9px; text-align: left; font-size: 16px; font-weight: 650; letter-spacing: -.02em; overflow-wrap: anywhere; }
@@ -146,7 +149,7 @@ const API = 'https://studio.motiongraphic.si';
     .pair-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); }
     .pair-column { min-width: 0; }
     .pair-column h3 { margin: 12px 0 8px; font-size: 15px; overflow-wrap: anywhere; }
-    .pair-column video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0a0a0a; border-radius: 10px; margin-top: 10px; }
+    .pair-column video { display: block; width: 100%; max-height: 70vh; aspect-ratio: 16 / 9; object-fit: contain; background: #0a0a0a; border-radius: 10px; margin-top: 10px; }
     .pair-column ul { padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
     .pair-column.studio ul { color: var(--ink); }
     .pair-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
@@ -627,9 +630,24 @@ const API = 'https://studio.motiongraphic.si';
       return [icon, 'Voir sur ' + platform[0] + ' ↗'];
     }
 
+    // Format réel de chaque vidéo (mémorisé pour éviter un saut de mise en page au re-rendu).
+    const ratios = new Map();
+    function applyRatio(article, r) {
+      article.style.setProperty('--ratio', String(r));
+      article.dataset.ratio = r.toFixed(3);
+      article.dataset.orient = r < 0.95 ? 'portrait' : r <= 1.05 ? 'square' : 'landscape';
+    }
+
     function card(it) {
       const video = el('video', { src: it.video_url, muted: true, loop: true, playsinline: true, preload: 'metadata', disablepictureinpicture: true, 'aria-hidden': 'true' });
       video.muted = true;
+      video.addEventListener('loadedmetadata', () => {
+        if (!video.videoWidth || !video.videoHeight) return;
+        const r = video.videoWidth / video.videoHeight;
+        ratios.set(it.id, r);
+        const article = video.closest('.card');
+        if (article) applyRatio(article, r);
+      });
       io ? io.observe(video) : (!paused && (video.autoplay = true));
       const label = it.title || 'Vidéo de ' + nameOf(it);
       const tag = it.prompt_text || safePost(it) ? el('span', { class: 'tag p', text: 'Prompt' }) : el('span', { class: 'tag', text: '' });
@@ -638,7 +656,9 @@ const API = 'https://studio.motiongraphic.si';
         el('span', { class: 'card-title', text: label }),
         el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: nameOf(it) })]), tag]),
       ]);
-      return el('article', { class: 'card', 'data-source': it.source, 'data-made': made(it) }, [open]);
+      const article = el('article', { class: 'card', 'data-source': it.source, 'data-made': made(it) }, [open]);
+      if (ratios.has(it.id)) applyRatio(article, ratios.get(it.id));
+      return article;
     }
 
     function emptyCard() {
@@ -699,6 +719,9 @@ const API = 'https://studio.motiongraphic.si';
       function column(it, bullets) {
         const video = el('video', { src: it.video_url, muted: true, playsinline: true, preload: 'metadata', disablepictureinpicture: true, 'aria-label': madeLabel(it) + ' : ' + (it.title || nameOf(it)) });
         video.muted = true;
+        video.addEventListener('loadedmetadata', () => {
+          if (video.videoWidth && video.videoHeight) video.style.aspectRatio = video.videoWidth + ' / ' + video.videoHeight;
+        });
         videos.push(video);
         return el('div', { class: 'pair-column ' + made(it) }, [
           badgeOf(it), video, el('h3', { text: it.title || nameOf(it) }),

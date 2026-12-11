@@ -670,8 +670,8 @@ const API = 'https://studio.motiongraphic.si';
       const label = it.title || 'Vidéo de ' + nameOf(it);
       const tag = it.prompt_text || safePost(it) ? el('span', { class: 'tag p', text: 'Prompt' }) : el('span', { class: 'tag', text: '' });
       const open = el('button', { class: 'open', type: 'button', 'data-view': it.id, 'aria-label': 'Voir : ' + label }, [
-        el('div', { class: 'media' }, [video, badgeOf(it), el('span', { class: 'shade', text: label })]),
-        el('span', { class: 'card-title', text: label }),
+        // Galerie épurée : le titre n'apparaît que dans l'aperçu (pop-up), pas sur la carte.
+        el('div', { class: 'media' }, [video, badgeOf(it)]),
         el('div', { class: 'meta' }, [el('span', { class: 'who' }, [avatarOf(it), el('span', { text: nameOf(it) })]), tag]),
       ]);
       const article = el('article', { class: 'card', 'data-source': it.source, 'data-made': made(it) }, [open]);

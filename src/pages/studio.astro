@@ -9,7 +9,7 @@ const API = 'https://studio.motiongraphic.si';
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#07090f" />
   <meta name="description" content={description} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
@@ -180,6 +180,196 @@ const API = 'https://studio.motiongraphic.si';
     }
     @media (max-width: 420px) { .brand span { display: none; } }
     @media (prefers-reduced-motion: reduce) { .head { animation: none; } }
+
+    /* Landing Studio — palette nuit, halos optiques et aperçus éditoriaux. */
+    :root {
+      --bg: #07090f; --panel: #101520; --panel2: #151c2b; --line: #222b3b; --line2: #344157;
+      --ink: #f5f7ff; --muted: #abb6ca; --dim: #8593ac; --accent: #3775ff; --accent2: #8fb5ff;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { overflow-wrap: break-word; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid #91baff; outline-offset: 4px; }
+    .wrap { width: min(1180px, 100% - 48px); }
+    header { background: rgba(7,9,15,.88); }
+    header.scrolled { border-color: #26354d; }
+    .bar { height: 72px; }
+    .brand { flex-shrink: 0; letter-spacing: -.035em; font-size: 17px; }
+    nav { gap: 4px; }
+    nav a.link { font-size: 13px; padding: 8px 10px; border-radius: 7px; }
+    nav a.link[aria-current="page"] { background: #192337; }
+    .btn { border-radius: 9px; background: rgba(18,29,50,.55); border-color: #3c4d6a; font-size: 13px; font-weight: 600; }
+    .btn.blue { background: linear-gradient(180deg,#5089ff,#285be5); border-color: #6a99fb; box-shadow: 0 0 25px -8px #3775ff, inset 0 1px rgba(255,255,255,.15); }
+    .btn.blue:hover { background: #4479f6; border-color: #9abcff; }
+    .hero { isolation: isolate; padding: 94px 0 28px; background: #07090f; }
+    .hero::before { inset: 0; height: 100%; background:
+      radial-gradient(ellipse at 50% 4%, rgba(42,90,232,.67), transparent 60%),
+      radial-gradient(ellipse 43% 13% at 50% 78%, rgba(56,108,255,.35), transparent 90%),
+      radial-gradient(ellipse at 50% 58%, rgba(18,47,122,.17), transparent 65%),
+      linear-gradient(180deg,#080e1f 0%,#090d18 51%,#07090f 100%); }
+    .hero::after { inset: 0; background-image: repeating-linear-gradient(90deg, transparent 0 80px, #5689fa 81px, transparent 84px 148px);
+      background-size: auto; opacity: .12; mask-image: radial-gradient(ellipse at 50% 4%,#000 0,transparent 68%); }
+    .hero .wrap { position: relative; }
+    .eyebrow { border-color: #5577b65c; color: #d5e4ff; background: #1d346d54; font-size: 10px; letter-spacing: .13em; }
+    h1 { margin-top: 24px; font-weight: 650; font-size: clamp(37px,5.6vw,72px); line-height: 1.035; letter-spacing: -.053em; }
+    h1 em { color: #b6d0ff; }
+    .lead { max-width: 690px; color: #ced8ed; line-height: 1.6; margin-top: 20px; }
+    .cta { margin-top: 28px; }
+    .cta .btn { height: 46px; padding: 0 22px; }
+    .note { color: #a9bad9; }
+    .app { margin-top: 56px; width: min(1060px,100%); border-radius: 12px; border-color: #526e9a; background: #10141f; box-shadow: 0 0 0 7px #6593ff0a, 0 0 65px #2856d43b, 0 32px 110px -35px #203bbf6b; }
+    .app-top { background: #111623; border-color: #2b3446; height: 46px; }
+    .app-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dots i { background: #465164; width: 7px; height: 7px; }
+    .app-top .tc { border-radius: 5px; background: #285cdb; flex-shrink: 0; }
+    .app-top .exp { border-radius: 5px; white-space: nowrap; }
+    .app-body { grid-template-columns: 178px minmax(0,1fr) 174px; }
+    .side { background: #101520; border-color: #263044; gap: 7px; }
+    .scene { border-color: #29364a; border-radius: 5px; }
+    .scene.on { background:#2451a82c; border-color:#507eff; color: #dce8ff; }
+    .prop { border-color: #263145; }
+    .stage { padding: 15px; background: #080d18; }
+    .stage .screen { border-radius: 5px; border-color: #283647; }
+    .stage .ph { isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 67% 50%,#2244a8 0%,#131f4e 32%,#070c18 75%); }
+    .stage-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; opacity:.72; }
+    .stage-art i { position:absolute; width: 52%; aspect-ratio:1; border: 1px solid #7daaff78; border-radius: 28%; right: 1%; top: 8%; transform: rotate(34deg); background: linear-gradient(145deg,#345fc94f,#09266100 60%); box-shadow: 0 0 26px #3286ff32; }
+    .stage-art i:nth-child(2) { width:45%; right:4%; top:16%; transform: rotate(49deg); }
+    .stage-art i:nth-child(3) { width:38%; right:8%; top:23%; transform: rotate(65deg); }
+    .stage-art b { position:absolute; inset:0; background:linear-gradient(95deg,#070c18 20%,transparent 95%); }
+    .stage-message { position:relative; width:100%; text-align:left; padding-left: 6%; }
+    .stage-message small { display:block; font-size: clamp(7px,1vw,11px); letter-spacing:.10em; color:#9eb8e5; margin:12px 0; }
+    .stage .ph .stage-message span { display:block; font-size: clamp(20px,3.9vw,46px); line-height:1.03; letter-spacing:-.05em; font-weight: 650; color:#fff; }
+    .stage .ph .stage-message em { color:#8fb6ff; }
+    .tl { background:#101520; border-color:#2b3446; }
+    .clip { border-radius:3px; }
+    .clip.m { background:#254991; border-color:#4f77d5; }
+    .preview-caption { font-size: 11px; color: var(--dim); margin-top: 14px; }
+    .hero-capabilities { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 35px auto 0; max-width: 1000px; gap: 12px; color:#b7c5dc; }
+    .hero-capabilities span { display:flex; align-items:center; justify-content:center; gap:8px; font-size:13px; font-weight:500; }
+    .hero-capabilities i { font-style:normal; color:#8ab2ff; font-size:19px; }
+    section.block { padding: 104px 0 0; }
+    .block .kicker, .block h2, .block .sub2 { text-align:center; margin-left:auto; margin-right:auto; }
+    .kicker { font-size: 10px; letter-spacing:.19em; color:#87abff; }
+    h2 { font-size: clamp(29px,4.6vw,51px); line-height:1.08; font-weight:630; letter-spacing:-.044em; }
+    .sub2 { font-size:15px; color:#aab6ca; line-height:1.6; }
+    .platform { position:relative; isolation:isolate; }
+    .platform::before { content:""; position:absolute; inset:18% 0 0; z-index:-1; pointer-events:none; background:radial-gradient(ellipse 45% 19% at 50% 53%,#2354c34f,transparent 100%),radial-gradient(ellipse at 50% 52%,#173b993c,transparent 68%); }
+    .grid { grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; margin-top:36px; }
+    .card { position:relative; overflow:hidden; min-width:0; grid-column:span 5; padding:23px 22px 0; border-radius:11px; border-color:#2b3b5a; background: radial-gradient(ellipse at 65% 95%,#233f8d50,transparent 70%),linear-gradient(150deg,#101929,#090d17 67%); }
+    .card:nth-child(1), .card:nth-child(4), .card:nth-child(5) { grid-column:span 7; }
+    .card .ic { width:32px; height:32px; border-radius:7px; color:#9bbcff; background:#1c326c78; border-color:#4464a96b; }
+    .card .ic svg { width:17px; height:17px; }
+    .card h3 { margin:12px 0 7px; font-size:18px; font-weight:650; }
+    .card p { max-width: 490px; font-size: 14px; line-height:1.56; }
+    .card-visual { position:relative; margin:24px auto 0; min-height:168px; border:1px solid #335080; border-bottom:0; border-radius:9px 9px 0 0; background:linear-gradient(165deg,#111b2c,#080d17); overflow:hidden; padding:16px; box-shadow:0 -10px 50px -20px #4685ff85; }
+    .visual-label { font-size:9px; letter-spacing:.13em; color:#8da9d5; display:flex; align-items:center; gap:6px; }
+    .visual-label i { width:5px; height:5px; background:#75a4ff; border-radius:50%; }
+    .prompt-box { display:flex; gap:12px; align-items:center; justify-content:space-between; padding:12px; margin-top:10px; background:#151e2f; border:1px solid #344766; border-radius:7px; color:#d1def4; font-size:12px; line-height:1.4; }
+    .prompt-box b { flex-shrink:0; padding:4px 9px; background:#3268e6; border-radius:5px; color:white; font-size:18px; }
+    .prompt-result { display:flex; align-items:center; gap:10px; margin-top:11px; padding:10px; border-radius:7px; background:#172743; }
+    .prompt-result>span { font-size:22px; color:#8eb6ff; }
+    .prompt-result strong,.prompt-result small { display:block; font-size:12px; }
+    .prompt-result small { color:#a2b2cf; margin-top:3px; font-size:10px; }
+    .prompt-result>i { margin-left:auto; width:7px; height:7px; background:#74c4ab; border-radius:50%; }
+    .visual-layers { display:grid; grid-template-columns:1.2fr 1fr; gap:10px; }
+    .layer-art { display:grid; place-items:center; min-width:0; background:radial-gradient(ellipse at center,#294c9e,#0f1727 72%); border:1px solid #2d4272; border-radius:5px; }
+    .layer-selection { width:73%; position:relative; border:1px solid #6b9cff; text-align:center; padding:15px 4px; color:#eff5ff; }
+    .layer-selection strong,.layer-selection small { display:block; }
+    .layer-selection strong { font-size:37px; line-height:1; }
+    .layer-selection small { font-size:9px; margin-top:4px; color:#c1d3fa; }
+    .layer-selection i { position:absolute; width:5px; height:5px; background:#a2c0ff; }
+    .layer-selection i:nth-child(1) { top:-3px; left:-3px; }.layer-selection i:nth-child(2) { top:-3px; right:-3px; }.layer-selection i:nth-child(3) { bottom:-3px; left:-3px; }.layer-selection i:nth-child(4) { bottom:-3px; right:-3px; }
+    .layer-list { min-width:0; }
+    .layer-list>div { display:flex; align-items:center; gap:5px; color:#b7c5dd; font-size:11px; margin-top:7px; padding:8px 5px; background:#151f31; border-radius:4px; }
+    .layer-list>div.chosen { border:1px solid #527eeb; background:#223c78; color:white; }
+    .layer-list i { font-style:normal; color:#8eb3ff; }.layer-list b { margin-left:auto; color:#8e9eb7; font-size:9px; }
+    .mini-time { display:flex; justify-content:space-between; padding:0 0 8px 55px; color:#8092b3; font:9px ui-monospace,monospace; }
+    .mini-track { display:grid; grid-template-columns:55px minmax(0,1fr); align-items:center; margin-top:9px; color:#a4b7d6; font-size:9px; }
+    .mini-track>div { display:flex; gap:3px; height:21px; background:#131d2f; }
+    .mini-track i { font-style:normal; white-space:nowrap; overflow:hidden; padding:4px 5px; border-radius:3px; color:#dbe8ff; background:#294479; border:1px solid #4e6fbc; }
+    .mini-track .wave { width:94%; background:repeating-linear-gradient(90deg,#627eb0 0 1px,#263858 2px 5px); }
+    .mini-playhead { position:absolute; top:30px; bottom:12px; width:1px; left:60%; background:#86b3ff; box-shadow:0 0 6px #5793ff; }
+    .audio-display { margin-top:15px; display:flex; align-items:center; gap:12px; color:#75a5ff; }
+    .audio-display>span { display:grid; place-items:center; width:40px; height:40px; flex-shrink:0; border-radius:8px; background:#264477; font-size:23px; }
+    .audio-display svg { min-width:0; flex:1; height:58px; }
+    .audio-level { height:5px; margin:12px 0 7px; background:#25334c; border-radius:3px; }.audio-level i { display:block; width:72%; height:100%; background:linear-gradient(90deg,#3d72ed,#9bc5ff); border-radius:3px; }
+    .visual-audio small { color:#96a8c6; font-size:10px; }
+    .visual-brand { display:grid; grid-template-columns:.9fr 1.1fr; gap:12px; }
+    .brand-preview,.brand-layers { background:#152039; border:1px solid #2c4371; border-radius:5px; padding:12px; min-width:0; }
+    .brand-preview small,.brand-layers>span { color:#a1b5da; font-size:9px; letter-spacing:.09em; }
+    .brand-preview strong { display:block; font-size:39px; line-height:1; letter-spacing:-.05em; margin:7px 0; }.brand-preview strong span { color:#6c9dff; }
+    .palette { display:flex; gap:5px; }.palette i { width:18px; aspect-ratio:1; border-radius:4px; background:#3775ff; }.palette i:nth-child(2){background:#95b9ff}.palette i:nth-child(3){background:#dce7ff}.palette i:nth-child(4){background:#0a1021}
+    .brand-layers strong { display:block; font-size:clamp(14px,2vw,25px); font-weight:650; line-height:1.1; margin-top:8px; }.brand-layers>div { font-size:9px; color:#b1c6e8; margin-top:12px; }.brand-layers>div i { display:inline-block; background:#3775ff; width:9px; height:9px; border-radius:50%; margin-right:3px; }
+    .formats { display:flex; align-items:center; justify-content:center; gap:9px; height:90px; }
+    .format { display:grid; place-items:center; position:relative; overflow:hidden; border:1px solid #557fc3; border-radius:5px; background:radial-gradient(ellipse at 50% 100%,#3766c6,#15264a); }
+    .format.wide { width:42%; aspect-ratio:16/9; }.format.vertical { height:87px; aspect-ratio:9/16; }.format.square { width:21%; aspect-ratio:1; }
+    .format i { position:absolute; width:50%; aspect-ratio:1; transform:rotate(45deg); border:1px solid #a4c6ff69; border-radius:20%; }.format span { z-index:1; font-size:10px; color:#edf4ff; }
+    .export-line { display:flex; align-items:center; justify-content:space-between; gap:5px; margin-top:12px; font-size:10px; color:#a9c2ef; }.export-line b { padding:6px; border-radius:4px; background:#3064df; color:white; white-space:nowrap; }
+    .workspace { position:relative; isolation:isolate; }
+    .workspace::before { content:""; position:absolute; inset: 0; z-index:-1; background:radial-gradient(ellipse at 50% 32%,#18397856,transparent 64%); pointer-events:none; }
+    .workspace-demo { width:min(940px,100%); margin:36px auto 0; border:1px solid #4b678f; border-radius:12px; overflow:hidden; background:#0d1422; box-shadow:0 0 85px -22px #3b6ef8a1; }
+    .workspace-toolbar { padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid #29374e; color:#bdcde7; font-size:11px; }
+    .workspace-toolbar i { display:inline-block; width:6px; height:6px; background:#63a2ff; border-radius:50%; margin-right:4px; }
+    .workspace-toolbar>span:last-child { padding:6px 9px; border-radius:4px; background:#2e5fe0; color:white; white-space:nowrap; }
+    .workspace-panels { display:grid; grid-template-columns:155px minmax(0,1fr) 155px; min-height:290px; }
+    .workspace-list { padding:13px; display:grid; align-content:start; gap:10px; color:#b3c2da; font-size:10px; }
+    .workspace-list small { color:#8e9eb8; letter-spacing:.1em; }.workspace-list i { font-style:normal; background:#162136; padding:8px 6px; border:1px solid #293b58; border-radius:5px; }.workspace-list i:nth-child(2) { border-color:#466fed; }
+    .workspace-list.properties i { display:flex; justify-content:space-between; align-items:center; }.workspace-list i b { font-weight:500; color:#dce7fb; }.blue-dot { width:10px; height:10px; background:#4a80ff; border-radius:50%; }
+    .workspace-canvas { position:relative; isolation:isolate; display:grid; place-items:center; min-height:280px; margin:12px 0; overflow:hidden; border:1px solid #2e446a; border-radius:5px; background:radial-gradient(ellipse at 65% 42%,#234caa,#0c1733 55%,#080c16); }
+    .canvas-tag { position:absolute; top:13px; left:13px; font:9px ui-monospace,monospace; color:#9db8eb; }
+    .canvas-title { position:relative; text-align:center; font-size:clamp(25px,4vw,48px); line-height:1.06; letter-spacing:-.048em; font-weight:650; }.canvas-title em { color:#91b7ff; font-style:normal; }
+    .canvas-graphic { position:absolute; inset:0; z-index:-1; overflow:hidden; }
+    .canvas-graphic i { position:absolute; border:1px solid #7eacff51; width:44%; aspect-ratio:1; left:28%; top:8%; transform:rotate(15deg); border-radius:24%; background:#426ad414; }.canvas-graphic i:nth-child(2) { transform:rotate(35deg); }.canvas-graphic i:nth-child(3) { transform:rotate(55deg); }.canvas-graphic i:nth-child(4) { transform:rotate(75deg); }
+    .workspace-timeline { display:flex; align-items:center; gap:12px; background:#111c2e; padding:13px 16px; color:#97aac9; font-size:10px; }.workspace-timeline>div { display:flex; flex:1; min-width:0; gap:3px; }.workspace-timeline i { flex:1; height:14px; border-radius:3px; background:#31539e; border:1px solid #5175d0; }.workspace-timeline i:nth-child(2){flex:1.5}.workspace-timeline i:nth-child(3){flex:.7}
+    .specs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 auto 32px; max-width:940px; border:1px solid #26354f; border-top:0; background:linear-gradient(180deg,#15233f,#0c111c); border-radius:0 0 10px 10px; }
+    .specs>div { padding:24px 12px; text-align:center; border-left:1px solid #26354f; }.specs>div:first-child { border-left:0; }
+    .specs strong,.specs span { display:block; }.specs strong { color:#edf3ff; font-size:clamp(21px,3vw,32px); letter-spacing:-.04em; }.specs span { color:#9eb0cd; font-size:12px; margin-top:6px; }
+    .cmp { max-width:1050px; margin:32px auto 0; border-radius:11px; border-color:#2e3b52; background:#0d1320; }
+    .cmp-row { border-color:#29364c; }.cmp-row>div:nth-child(2),.cmp-row>div:nth-child(3){border-color:#29364c;}.cmp-row>div:nth-child(3){background:#1a316442;}.cmp-row.h{background:#131d31;}.cmp-row>div{font-size:14px;}
+    .steps { gap:14px; margin-top:34px; }
+    .step { display:flex; flex-direction:column; position:relative; overflow:hidden; border:1px solid #2b3b5a; border-radius:10px; background:linear-gradient(155deg,#141e32,#0a0e18); padding:15px 16px 22px; }
+    .step:first-child { border-color:#3c5788; }.step::before { order:1; align-self:flex-start; padding:4px 7px; border-radius:5px; background:#1f355b; color:#adc8ff; margin:0 0 10px; }.step h3,.step p { order:2; }.step h3 {font-size:17px;}.step p {font-size:14px;}
+    .step-art { height:145px; margin-bottom:16px; border:1px solid #344c77; border-radius:7px; background:radial-gradient(ellipse at 65% 80%,#25458e,#111b2d); padding:14px; }
+    .step-prompt>span { color:#bbd1ff; font-size:11px; }.step-prompt div { display:flex; gap:4px; align-items:center; justify-content:space-between; margin:12px 0; border:1px solid #567bbc; border-radius:6px; background:#142039; font-size:10px; color:#e3edff; padding:8px; }.step-prompt b { background:#3265db; border-radius:4px; padding:4px; }.step-prompt small { font-size:9px; color:#a7bce1; }
+    .step-edit { display:flex; gap:10px; }.step-edit>div { flex:1; display:grid; place-items:center; border:1px solid #4c71b1; background:#1b346b; position:relative; }.step-edit>div span { font-size:38px; font-weight:700; }.step-edit>div i { inset:20%; position:absolute; border:1px solid #9dbdff; }.step-edit aside { width:27%; display:flex; flex-direction:column; justify-content:center; gap:9px; }.step-edit aside b { height:11px; border-radius:3px; background:#456baf; }
+    .step-publish { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; }.step-publish span { border:1px solid #7299ec; border-radius:6px; background:#284b9b; padding:8px 12px; font-size:17px; font-weight:700; }.step-publish b { color:#c7dbff; font-size:11px; }.step-publish i { color:#a6c9ff; font-size:10px; font-style:normal; }
+    .use-cases { background:radial-gradient(ellipse at 50% 95%,#1b3b8057,transparent 70%); padding-bottom:18px!important; }
+    .uses { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:1000px; margin:32px auto 0; gap:10px; }
+    .uses span { display:flex; align-items:center; gap:10px; border-radius:8px; background:linear-gradient(135deg,#1a2c4b,#0e1521); border-color:#30456b; font-size:14px; padding:16px; }
+    .uses i { font-style:normal; color:#9abaff; width:21px; flex-shrink:0; text-align:center; font-size:18px; }
+    #acces { padding-top:95px; }
+    .access { margin:0; border-radius:15px; border:1px solid #395789; background:radial-gradient(ellipse at 0% 0%,#244fa46e,transparent 72%),#0e1524; box-shadow:0 0 65px -28px #386ff778; }
+    .access .sub2 { font-size:15px; }.access .input { background:#0b1220; border-color:#395071; border-radius:7px; }.access .input:focus { border-color:#81a6ff; }.access label.f {color:#c2cee4;}.access .small {color:#97a9c4;}
+    footer { position:relative; margin-top:100px; overflow:hidden; border-top:1px solid #283d61; padding:60px 0 22px; background:radial-gradient(ellipse 48% 14% at 50% 79%,#528bff70,transparent 94%),radial-gradient(ellipse at 50% 100%,#204bacc2,transparent 72%),linear-gradient(180deg,#111b32,#080d19); }
+    footer .footer-top { display:grid; grid-template-columns:1.15fr .85fr; gap:32px; align-items:center; }
+    footer h2 { font-size:clamp(28px,4vw,45px); color:#f0f4ff; margin-top:8px; }
+    footer .footer-top p:not(.kicker) { color:#b2c3df; max-width:410px; font-size:14px; line-height:1.6; margin:16px 0 22px; }
+    .footer-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .footer-links>div { display:grid; gap:12px; align-content:start; }.footer-links strong { color:#e2ebff; font-size:13px; }.footer-links a { color:#a9bad7; text-decoration:none; }.footer-links a:hover { color:white; text-decoration:underline; }
+    .footer-wordmark { user-select:none; width:100%; text-align:center; margin:48px auto -12px; color:#92b7ff21; font-size:clamp(34px,11.3vw,168px); line-height:1; font-weight:800; letter-spacing:-.075em; white-space:nowrap; }.footer-wordmark span {color:#85abff36;}
+    footer .footer-bottom { border-top:1px solid #3d56814f; padding-top:17px; color:#9faec9; gap:12px; }
+    @media (max-width: 1000px) {
+      .app-body { grid-template-columns:145px minmax(0,1fr) 145px; }.side { display:flex; }.side .scene {font-size:10px;}.side .prop {font-size:10px;}
+      .grid {grid-template-columns:repeat(2,minmax(0,1fr));}.card,.card:nth-child(1),.card:nth-child(4),.card:nth-child(5){grid-column:auto;}
+      .steps {grid-template-columns:repeat(3,minmax(0,1fr));}
+      nav .section-link {display:none;}
+    }
+    @media (max-width: 760px) {
+      .wrap {width:min(1180px,100% - 32px);}
+      .bar {height:64px;}.hero {padding-top:63px; padding-bottom:15px;}.app {margin-top:34px;}.app-body {grid-template-columns:minmax(0,1fr);}.side {display:none;}.stage {padding:9px;}
+      .hero-capabilities {grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:24px;}.hero-capabilities span {font-size:11px;}
+      section.block {padding-top:74px;}.grid {grid-template-columns:minmax(0,1fr);}.card {padding:20px 18px 0;}
+      .workspace-panels {grid-template-columns:minmax(0,1fr); min-height:0;}.workspace-list{display:none;}.workspace-canvas {margin:10px;min-height:220px;}.workspace-toolbar .mono{display:none;}
+      .specs {grid-template-columns:repeat(2,minmax(0,1fr));}.specs>div{padding:17px 8px;}.specs>div:nth-child(3){border-left:0;}.specs>div:nth-child(n+3){border-top:1px solid #26354f;}
+      .steps,.uses {grid-template-columns:minmax(0,1fr);}.step-art {height:140px;}.uses span{padding:13px 16px;}.access {grid-template-columns:minmax(0,1fr); padding:22px;}.access .fields {grid-template-columns:minmax(0,1fr);}
+      #acces {padding-top:72px;}footer {margin-top:72px; padding-top:38px;}footer .footer-top {grid-template-columns:minmax(0,1fr);}.footer-wordmark {margin-top:34px; margin-bottom:0;}
+    }
+    @media (max-width:420px) {
+      .brand span {display:none;}.bar {gap:6px;}.bar nav {gap:3px;}.bar .btn {padding-inline:10px;font-size:12px;}.bar nav a.link {padding:7px;}
+      .hero h1 {font-size:clamp(31px,9.2vw,38px);}.lead {font-size:15px;}.cta .btn {padding-inline:14px;}.app-top {gap:6px;padding-inline:8px;}.app-top .tc {font-size:9px;padding-inline:7px;}
+      .stage-message small {margin:7px 0;font-size:7px;}.tl {padding-inline:8px;}.track {grid-template-columns:47px minmax(0,1fr);}.ruler {padding-left:47px;font-size:9px;}.clip {padding:0 3px;font-size:8px;}.card-visual {padding:12px;}.workspace-canvas {min-height:190px;}.workspace-toolbar {padding-inline:10px;}.workspace-timeline {padding-inline:10px;}.cmp-row > div {padding-inline:14px;}.access {padding:18px;}
+    }
+    @media (prefers-reduced-motion: reduce) { html {scroll-behavior:auto;} }
   </style>
   <script is:inline defer src="https://tracking.handsgraphic.com/script.js" data-website-id="13ec0000-22a6-4b04-8601-0ddd9a3c4c8a"></script>
 </head>
@@ -190,7 +380,9 @@ const API = 'https://studio.motiongraphic.si';
       <nav>
         <a class="link" href="/#galerie" data-keep-preview>Galerie</a>
         <a class="link keep" href="/studio/" aria-current="page" data-keep-preview>Studio</a>
-        <a class="btn blue" href="#acces">Rejoindre la bêta</a>
+        <a class="link section-link" href="#fonctions">Fonctionnalités</a>
+        <a class="link section-link" href="#processus">Comment ça marche</a>
+        <a class="btn blue" href="#acces">Rejoindre la bêta <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -210,7 +402,7 @@ const API = 'https://studio.motiongraphic.si';
         </div>
         <p class="note">Accès sur invitation, en priorité pour les entreprises SaaS.</p>
 
-        <div class="app" aria-label="Aperçu du Studio MotionGraphic">
+        <div class="app" aria-label="Aperçu illustratif de l’interface du Studio MotionGraphic">
           <div class="app-top">
             <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="app-title" id="app-title">Lancement produit</span>
@@ -229,7 +421,10 @@ const API = 'https://studio.motiongraphic.si';
             </aside>
             <div class="stage">
               <div class="screen">
-                <div class="ph" id="ph"><span>Votre produit, <em>en mouvement.</em></span></div>
+                <div class="ph" id="ph">
+                  <div class="stage-art" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+                  <div class="stage-message"><small>MOTIONGRAPHIC STUDIO</small><span>Votre produit,<br /><em>en mouvement.</em></span><small>Créé avec Claude · Monté dans le Studio</small></div>
+                </div>
                 <video id="hero-video" muted loop playsinline preload="metadata" hidden aria-label="Vidéo réalisée avec le Studio MotionGraphic et Claude"></video>
               </div>
             </div>
@@ -250,14 +445,81 @@ const API = 'https://studio.motiongraphic.si';
             <div class="track"><span>Audio</span><div class="lane"><span class="clip a" style="left:0;width:100%"></span></div></div>
           </div>
         </div>
+        <p class="preview-caption">Aperçu illustratif du Studio · la vidéo provient de la galerie lorsqu’elle est disponible.</p>
+        <div class="hero-capabilities" aria-label="Caractéristiques du Studio">
+          <span><i aria-hidden="true">✦</i> Claude connecté</span>
+          <span><i aria-hidden="true">◫</i> Timeline &amp; calques</span>
+          <span><i aria-hidden="true">◉</i> Kit de marque</span>
+          <span><i aria-hidden="true">↗</i> MP4 Full HD</span>
+        </div>
       </div>
     </section>
 
-    <section class="block">
+    <section class="block platform" id="fonctions">
+      <div class="wrap">
+        <p class="kicker">Fonctions</p>
+        <h2>Tout le motion design,<br />sans quitter le navigateur.</h2><p class="sub2">De la génération avec Claude à l’export : les outils de création et de montage réunis dans le Studio.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+            <h3>Animations écrites par Claude</h3>
+            <p>Connecté à votre Studio, Claude crée les scènes et les animations sur mesure à partir de votre demande.</p>
+            <div class="card-visual visual-prompt" aria-hidden="true"><span class="visual-label"><i></i> CLAUDE · CRÉATION</span><div class="prompt-box"><span>Crée une animation pour le lancement de notre produit SaaS.</span><b>↗</b></div><div class="prompt-result"><span>✦</span><div><strong>4 scènes</strong><small>Intro · Produit · Fonction · Appel</small></div><i></i></div></div>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
+            <h3>Calques modifiables</h3>
+            <p>Chaque partie d'une animation se sélectionne et se modifie : textes, couleurs, icônes, images, listes. Dégroupez, ajustez, regroupez.</p>
+            <div class="card-visual visual-layers" aria-hidden="true"><div class="layer-art"><div class="layer-selection"><i></i><i></i><i></i><i></i><strong>Aa</strong><small>Votre titre</small></div></div><div class="layer-list"><span class="visual-label">CALQUES</span><div class="chosen"><i>T</i> Titre <b>◉</b></div><div><i>◈</i> Icône <b>◉</b></div><div><i>▧</i> Image <b>◉</b></div></div></div>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v5M14 10v9"/></svg></div>
+            <h3>Timeline multi-pistes</h3>
+            <p>Scènes, transitions, calques, médias et audio sur une timeline précise, avec aimantation et réglage du timing.</p>
+            <div class="card-visual visual-timeline" aria-hidden="true"><div class="mini-time"><span>00:00</span><span>00:04</span><span>00:08</span><span>00:12</span></div><div class="mini-track"><span>Scènes</span><div><i style="width:25%">Intro</i><i style="width:33%">Produit</i><i style="width:32%">Appel</i></div></div><div class="mini-track"><span>Calques</span><div><i style="width:44%">Titre</i><i style="width:34%">Icônes</i></div></div><div class="mini-track"><span>Audio</span><div><i class="wave"></i></div></div><b class="mini-playhead"></b></div>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>Sons et musique</h3>
+            <p>Sons intégrés synchronisés avec l'animation et piste musicale, mixés automatiquement à l'export.</p>
+            <div class="card-visual visual-audio" aria-hidden="true"><span class="visual-label">PISTE MUSICALE</span><div class="audio-display"><span>♫</span><svg viewBox="0 0 320 64" preserveAspectRatio="none"><path d="M0 32h5l4-11 5 20 6-34 5 51 5-26 4 7 5-22 5 32 6-47 5 58 5-28 4 9 6-14 5 26 6-43 5 50 5-24 6 5 7-18 5 25 5-39 5 54 6-28 5 6 5-19 5 37 5-51 6 58 5-29 4 5 6-22 5 36 5-46 6 53 5-26 5 4 6-17 5 30 5-43 6 54 5-27 5 6 6-21 5 36 5-48 6 55 5-28 5 6 6-15 5 26 5-38 6 43 5-23 5 7 5-15 6 22 5-31 6 40 6-21 5-7h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="audio-level"><i></i></div><small>Son synchronisé · Mixage à l’export</small></div>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M8.6 10.6l2.9-2.6M8.8 13.3l6.6 1.6"/></svg></div>
+            <h3>Kit de marque</h3>
+            <p>Vos couleurs et vos polices appliquées à toutes les scènes, pour des vidéos cohérentes avec votre produit.</p>
+            <div class="card-visual visual-brand" aria-hidden="true"><div class="brand-preview"><small>KIT DE MARQUE</small><strong>Aa<span>.</span></strong><div class="palette"><i></i><i></i><i></i><i></i></div></div><div class="brand-layers"><span>Typographie</span><strong>Clarté &amp;<br />mouvement.</strong><div><i></i> Couleurs appliquées</div></div></div>
+          </article>
+          <article class="card">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+            <h3>Export MP4 Full HD</h3>
+            <p>Rendu dans le cloud, en 30 ou 60 images par seconde, aux formats 16:9, 9:16 et 1:1. Publiez ensuite en un clic dans la galerie.</p>
+            <div class="card-visual visual-export" aria-hidden="true"><div class="formats"><div class="format wide"><i></i><span>16:9</span></div><div class="format vertical"><i></i><span>9:16</span></div><div class="format square"><i></i><span>1:1</span></div></div><div class="export-line"><span>MP4 · 1080p · 60 i/s</span><b>Exporter ↓</b></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block workspace" id="espace">
       <div class="wrap">
         <p class="kicker">Pourquoi le Studio</p>
-        <h2>Claude seul crée une animation. Le Studio en fait une vidéo.</h2>
+        <h2>Claude seul crée une animation.<br />Le Studio en fait une vidéo.</h2>
         <p class="sub2">Même prompt, même créativité de Claude. Le Studio ajoute tout ce qu'il faut pour publier : retouches, montage, son, marque et export.</p>
+        <div class="workspace-demo" aria-label="Illustration des espaces de travail du Studio">
+          <div class="workspace-toolbar"><span><i></i> MotionGraphic Studio</span><span class="mono">PROJET · VIDÉO PRODUIT</span><span>Exporter ↗</span></div>
+          <div class="workspace-panels">
+            <div class="workspace-list" aria-hidden="true"><small>SCÈNES</small><i>01 · Introduction</i><i>02 · Produit</i><i>03 · Fonctionnalité</i><i>04 · Appel à l’action</i></div>
+            <div class="workspace-canvas"><span class="canvas-tag">APERÇU · 16:9</span><div class="canvas-graphic" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="canvas-title">Votre marque.<br /><em>En mouvement.</em></span></div>
+            <div class="workspace-list properties" aria-hidden="true"><small>PROPRIÉTÉS</small><i>Texte <b>Aa</b></i><i>Couleur <b class="blue-dot"></b></i><i>Format <b>16:9</b></i><i>Timing <b>1.0×</b></i></div>
+          </div>
+          <div class="workspace-timeline" aria-hidden="true"><span>Timeline</span><div><i></i><i></i><i></i><i></i></div><span class="mono">00:12</span></div>
+        </div>
+        <div class="specs" aria-label="Caractéristiques d’export">
+          <div><strong>1080p</strong><span>MP4 Full HD</span></div>
+          <div><strong>30 / 60</strong><span>Images par seconde</span></div>
+          <div><strong>3 formats</strong><span>16:9 · 9:16 · 1:1</span></div>
+          <div><strong>Cloud</strong><span>Rendu vidéo</span></div>
+        </div>
         <div class="cmp" role="table" aria-label="Claude seul comparé au Studio avec Claude">
           <div class="cmp-row h" role="row"><div role="columnheader"></div><div role="columnheader">Claude seul</div><div role="columnheader">Studio + Claude</div></div>
           <div class="cmp-row" role="row"><div role="cell">Résultat</div><div role="cell">Une animation en code</div><div role="cell"><span class="yes">✓</span>Une vidéo MP4 Full HD prête à publier</div></div>
@@ -271,59 +533,23 @@ const API = 'https://studio.motiongraphic.si';
       </div>
     </section>
 
-    <section class="block">
-      <div class="wrap">
-        <p class="kicker">Fonctions</p>
-        <h2>Tout le motion design, sans quitter le navigateur.</h2>
-        <div class="grid">
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
-            <h3>Animations écrites par Claude</h3>
-            <p>Connecté à votre Studio, Claude crée les scènes et les animations sur mesure à partir de votre demande.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div>
-            <h3>Calques modifiables</h3>
-            <p>Chaque partie d'une animation se sélectionne et se modifie : textes, couleurs, icônes, images, listes. Dégroupez, ajustez, regroupez.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5v5M14 10v9"/></svg></div>
-            <h3>Timeline multi-pistes</h3>
-            <p>Scènes, transitions, calques, médias et audio sur une timeline précise, avec aimantation et réglage du timing.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
-            <h3>Sons et musique</h3>
-            <p>Sons intégrés synchronisés avec l'animation et piste musicale, mixés automatiquement à l'export.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/><path d="M8.6 10.6l2.9-2.6M8.8 13.3l6.6 1.6"/></svg></div>
-            <h3>Kit de marque</h3>
-            <p>Vos couleurs et vos polices appliquées à toutes les scènes, pour des vidéos cohérentes avec votre produit.</p>
-          </article>
-          <article class="card">
-            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
-            <h3>Export MP4 Full HD</h3>
-            <p>Rendu dans le cloud, en 30 ou 60 images par seconde, aux formats 16:9, 9:16 et 1:1. Publiez ensuite en un clic dans la galerie.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="block">
+    <section class="block process" id="processus">
       <div class="wrap">
         <p class="kicker">Comment ça marche</p>
         <h2>De l'idée à la vidéo, en trois étapes.</h2>
         <div class="steps">
           <div class="step">
+            <div class="step-art step-prompt" aria-hidden="true"><span>✦ Claude</span><div>Présente notre nouveau produit… <b>↗</b></div><small>Scènes · Textes · Animations</small></div>
             <h3>Décrivez votre vidéo à Claude</h3>
             <p>Connecté à votre Studio, Claude crée les scènes, les textes et les animations.</p>
           </div>
           <div class="step">
+            <div class="step-art step-edit" aria-hidden="true"><div><span>Aa</span><i></i></div><aside><b></b><b></b><b></b></aside></div>
             <h3>Ajustez dans le Studio</h3>
             <p>Textes, couleurs, timing, sons et marque : tout se modifie sans réécrire de prompt.</p>
           </div>
           <div class="step">
+            <div class="step-art step-publish" aria-hidden="true"><span>MP4</span><b>1080p · 60 i/s</b><i>✓ Export Full HD</i></div>
             <h3>Exportez et publiez</h3>
             <p>MP4 Full HD rendu dans le cloud, prêt pour votre site, vos réseaux et vos présentations.</p>
           </div>
@@ -331,17 +557,17 @@ const API = 'https://studio.motiongraphic.si';
       </div>
     </section>
 
-    <section class="block">
+    <section class="block use-cases">
       <div class="wrap">
         <p class="kicker">Pour les équipes SaaS</p>
         <h2>Les vidéos dont votre produit a besoin.</h2>
         <div class="uses">
-          <span>Lancement de produit</span>
-          <span>Annonce de fonctionnalité</span>
-          <span>Démo produit</span>
-          <span>Réseaux sociaux (formats verticaux)</span>
-          <span>Onboarding et tutoriels</span>
-          <span>Page d'accueil et présentations</span>
+          <span><i aria-hidden="true">↗</i>Lancement de produit</span>
+          <span><i aria-hidden="true">✦</i>Annonce de fonctionnalité</span>
+          <span><i aria-hidden="true">▶</i>Démo produit</span>
+          <span><i aria-hidden="true">▯</i>Réseaux sociaux (formats verticaux)</span>
+          <span><i aria-hidden="true">▷</i>Onboarding et tutoriels</span>
+          <span><i aria-hidden="true">◫</i>Page d'accueil et présentations</span>
         </div>
       </div>
     </section>
@@ -410,10 +636,20 @@ const API = 'https://studio.motiongraphic.si';
   </main>
 
   <footer>
-    <div class="wrap">
-      <span>© motiongraphic.si — motion design avec Claude</span>
-      <span>#MadeWithMotionGraphic</span>
+    <div class="wrap footer-top">
+      <div>
+        <p class="kicker">MotionGraphic Studio</p>
+        <h2>Donnez du mouvement<br />à votre produit.</h2>
+        <p>Claude crée l’animation. Vous gardez la maîtrise du montage et de la publication.</p>
+        <a class="btn blue" href="#acces">Rejoindre la bêta <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="footer-links">
+        <div><strong>Découvrir</strong><a href="#fonctions">Fonctionnalités</a><a href="#espace">Pourquoi le Studio</a><a href="#processus">Comment ça marche</a></div>
+        <div><strong>MotionGraphic</strong><a href="/#galerie" data-keep-preview>Galerie</a><a href="#acces">Bêta privée</a><a href="https://studio.motiongraphic.si/login">Connexion</a></div>
+      </div>
     </div>
+    <div class="footer-wordmark" aria-hidden="true">motiongraphic<span>.si</span></div>
+    <div class="wrap footer-bottom"><span>© motiongraphic.si — motion design avec Claude</span><span>#MadeWithMotionGraphic</span></div>
   </footer>
 
   <script is:inline define:vars={{ API }}>
@@ -497,3 +733,4 @@ const API = 'https://studio.motiongraphic.si';
   </script>
 </body>
 </html>
+

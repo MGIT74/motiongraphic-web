@@ -1,0 +1,2 @@
+# Page 404 de la marque (Hostinger / Apache)
+ErrorDocument 404 /404.html
